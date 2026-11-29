@@ -1,0 +1,46 @@
+https://ccarf-study.onrender.com/quiz
+1. A team switches a Managed Agent to the self_hosted environment type. What actually relocates onto their own infrastructure?
+- Tool execution only, orchestration stay with Anthropic. 
+2.A market-intelligence assistant on the Claude API must answer questions about competitors' announcements from the past week, cite the pages it used, and draw (kéo thông tin) only from an approved list of 30 news domains. The team has no budget to build or operate search infrastructure, and the organization has not disabled web search in the Console. Which approach fits?⁠‌‌​‌​‌​‌‌​​​‌​‌​‌‌​​‌​​‌‌​‌​‌‌‌‌⁠
+Correct: Add web search server tool with allow domains, with any search BE from team. Web search server tool không phải tự build tool, server tool là tool của server Anthropic. 
+Incorrect:  - Write custom tool. Work, but need build, run search integration
+- Package domain as Agent Skill, skill có thể chỉ lấy 30 domain, nhưng ko thể chỉ lấy tin past week.
+- Raise effort to max so Claude draw only most recent knowledge. Ko giới hạn domain, time.
+3. A team builds an application where Claude must classify customer requests into predefined categories. Which approach provides the most consistent results?⁠‌‌​‌​‌​‌‌​​​‌​‌​‌‌​​‌​​‌‌​‌​‌‌‌‌⁠
+Correct: Provide example of each categories and expected classification.
+4. Your Claude application uses tool calling to fetch patient data and generate summary reports. The flow occasionally fails because the model returns a tool_use block that references arguments not present in the schema, and your application code does not handle this case gracefully. How would you address this?⁠‌‌​‌​‌​‌‌​​​‌​‌​‌‌​​‌​​‌‌​‌​‌‌‌‌⁠
+- Validate the tool_use block
+5. Your Claude application processes 50-page legal contracts and generates summaries with citation (trích dẫn) references to the source. The contracts fit within Claude’s context window. Whole-document processing gives (hỗ trợ suy luận) better cross-section reasoning but citation accuracy sometimes drifts (giảm sút); chunked processing improves citation accuracy per chunk but loses cross-section reasoning. How would you guide the decision?⁠‌‌​‌​‌​‌‌​​​‌​‌​‌‌​​‌​​‌‌​‌​‌‌‌‌⁠
+Correct: Identify which quality property matter more to the use case, choose the chunking approach, then validate on representative contract. Không phải chọn luôn chunking approach, mà là chọn rồi validate để biết lựa chọn tốt nhất.
+Incorrect: Review chunk citation accuracy and decide whether lost reasoning is acceptable. 
+Incorrect: Examine cross-section reasoning failure and assess whole-document accuracy.
+6. A team's cost dashboard computes the input cost of each request as usage.input_tokens times the model's base input price. After a cache_control breakpoint was added at the end of a 50,000-token system prompt, the dashboard shows input cost down by about 99%, but the provider invoice (hóa đơn Anthropic) fell much less (giảm ít hơn, ko phải chi phí ít hơn). What explains the gap, and how should the dashboard compute input cost?⁠‌‌​‌​‌​‌‌​​​‌​‌​‌‌​​‌​​‌‌​‌​‌‌‌‌⁠
+Correct: input_tokens now counts only tokens after the last breakpoint; add both cache token fields at their own rates. 
+Incorrect: Cache saving are credited on the following month invoice, so the dashboard is right and the bill will catch up. 
+input_cost tính bởi input_token, creation_input_token và read_input_token. Để dùng cache_control, mất token để cache chứ ko chỉ giảm input_token.
+7. Prompt từ nhiều nguồn, có prompt bị đổi ko qua review. Cần làm gì? Use version control
+8. An engineer wants to resume a paused developer agent without recreating all permitted task context. Which TWO complementary actions provide an appropriate solution and the evidence needed to verify it? Select TWO.⁠‌‌​‌​‌​‌‌​​​‌​‌​‌‌​​‌​​‌‌​‌​‌‌‌‌⁠
+Correct: - Inspect available tool registration, session identifier
+- Build an Agent SDK workflow using explicitly authorized tool, controlled session state and inspected execution event rather than treat SDK ...
+9. A developer create AI coding assitant for a known workflow with repeatable step. Which design approach is appropriate?
+- Use a fixed sequence of prompt.
+10. A teammate has asked how the Claude SDK handles transient API errors, such as a temporary network issue or a brief rate-limit response. They want to know whether the application code needs to handle every transient error or whether the SDK provides any default behavior. How would you describe the SDK's default behavior?⁠‌‌​‌​‌​‌‌​​​‌​‌​‌‌​​‌​​‌‌​‌​‌‌‌‌⁠
+Correct: SDK provide default retry behavior for transient error, application code can configure or extend that behavior as needed.
+eligibility: tính hợp lệ
+emit: phát ra
+criteria: tiêu chuẩn
+11. You are designing an agent that handles a complex claim-processing workflow. Each claim moves through fact extraction, eligibility evaluation, and a decision step. The three subtasks have distinct success criteria, and some claims require iteration between fact extraction and eligibility evaluation before a decision can be reached. Which agent pattern would you apply?⁠‌‌​‌​‌​‌‌​​​‌​‌​‌‌​​‌​​‌‌​‌​‌‌‌‌⁠
+Correct: A graph base pattern that let agent move between subtask based on state of claim, with each subtask evaluated against its own criteria
+Incorrect: - A streaming pattern  (chỉ dùng hiển thị streaming data cho UI, không phải mô hiều điều hướng workflow). 
+- A single tool-use loop pattern (gom tất cả task vào 1 vòng lặp, mất định hướng)
+- A liner chain pattern (ko hỗ trợ iteration/ return paths)
+12. Claude app use structured output. Team want to handle malformed or unexpected output.
+Correct: Apply defensive parsing (phân tích phòng thủ)
+13.A team uses the Agent SDK to migrate 310 Java modules to a new logging API over several nights. Each night a new session starts with a fresh context window and the same prompt: "Migrate the codebase to the new logging API." Traces show two failures: each session spends about 20 minutes working out (làm lại) what earlier sessions did and sometimes redoes half-finished work, and on night four (đêm thứ 4) a session saw many migrated modules and declared the job complete with 140 modules untouched. Which two harness (yên cương) changes address these failures?⁠‌‌​‌​‌​‌‌​​​‌​‌​‌‌​​‌​​‌‌​‌​‌‌‌‌⁠
+Correct: Each session start by reading a progress notes file and git log, end by commiting work + Have first session write JSON list of all module marked fail
+Incorrect: Switch to model run whole migration as 1 long session + Add to prompt: Do not stop until every single module is migrated.
+14. user ask about config but search index return a retired service. What evidence or diagnostic detail should inspect?
+Correct: Inspect document version, access right, retrieval score, timestamps and underlying source span.
+15. A team is building an MCP server for its incident system. Requirements: on-call (trực ca) engineers start  workflow by picking it from the host's slash-command menu and entering an incident ID; the host attaches the live incident timeline to the conversation as read-only context; and the model may decide to notification the owning team. Which mapping of MCP primitives fits?⁠‌‌​‌​‌​‌‌​​​‌​‌​‌‌​​‌​​‌‌​‌​‌‌‌‌ Cách ánh xạ nào phù hợp?
+Correct: Workflow as a prompt, incident timeline as resource, paging (notification) as a tool.
+16. A teammate has asked you to explain why your Claude agent's tools include detailed descriptions in the tool definition, even when the tool name is already descriptive. The teammate suggests removing the descriptions to simplify the tool definitions. How would you respond?⁠‌‌​‌​‌​‌‌​​​‌​‌​‌‌​​‌​​‌‌​‌​‌‌‌‌⁠
