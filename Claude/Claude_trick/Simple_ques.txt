@@ -1,0 +1,2 @@
+1. Estimate cost based on expected request volume, average input length, output length
+- Build a cost model that combine expected request volume, average input token, average output token, the chosen model pricing and any caching benefit.
