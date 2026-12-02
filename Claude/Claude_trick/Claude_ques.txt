@@ -72,7 +72,7 @@ contradictory: Mẫu thuẫn
 31. Agent suport day-long design discussion. By late afternoon, request approach the context windows, answer start to contradict decision team made at morning?
 - Summarize the older turn with compaction.
 32. Client get unknown resource URI and server crashes instead of returning a bounded error?
-- Design an MCP server exposing distinct tools.
+- Design an MCP server exposing distinct tools, resource and prompt
 33. Document service insert timestamp above it cache policy each call
 - Inspect byte identity, cache breackpoint
 - Please stable reusable ..., use cache control ... 
