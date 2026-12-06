@@ -1,0 +1,73 @@
+0. Feature of AWS: Reliability (Sure), Elasticity (scale in, out), 
+1. Pillar of AWS Well-Architected framework:
+- Operational Excellence: Automate task, monitor performance
+- Security: IAM least privilege, network protection
+- Reliability: Ensure workload perform consistently, multi AZ (scale up, multi instance), backup and recovery, fault tolerance, automatic recovery
+- Performance Efficieny: Use correct EC2 type, use autoscaling, ... 
+- Cost optimization: Use reserved instance, remove unused resource, ...
+- Sustainability: Giảm tác động môi trường, improve resource utilization (giảm resource, giảm phát thải). 
+1. Log: 
+- CloudTrail (log IAM user action, who and action). With CloudTrail insight, continuously analyse log, detect unusual activity, alert.
+- CloudWatch (EC2 log), 
+- AWS Config: log how AWS resource change. 
+2. Security: WAF, Guard Duty, Inspector, 
+3. Data transfer:
+- AWS Data Pipeline: Move and process data between AWS Service, from onpremise to AWS Service automatically.
+- AWS Storage Gateway: Hybridge storage service allow to use S3 cloud data and local data. 3 type: File gateway, volume gateway, tape gateway. With volume gateway, user can use S3 and local data in 1 disk drive (block storage).
+- AWS Data Exchange: Subcribe to 3rd party dataset. Subcribed dataset are deliveried directly into AWS account.
+4. Compute service: 
+- EC2 , ECS (Infra as a service)
+- Fargate (ECS but serverless) 
+- Beanstalk (free, pay for EC2 underlying)
+- Lambda (pay for request)
+- AWS Batch
+- AWS Lightsail
+
+- EKS (Kubenetes K8s), run many container, load balancer between container, can bring EKS server to K8s local.
+5. EC2 instance option:
+- On demand: Pay as you go
+- Reversed, Saving plan: Reversed 1 or 3 years.
+- Spot instance: Cheap but can loose instance.
+- Dedicated host: Book entire physical server, 
+
+
+6. Support service:
+- AWS Trusted Advisor: Continuosly check AWS based on best practices and find report. Cover cost optimize, security, performance, ...
+- AWS Support plan: Provide many support package, free package only have AWS Trusted Advisor automatically support. Expensive support package has AWS professional support.
+- AWS Abuse team, report hack
+- AWS Well-architected tool: Free console, ask some question about workload and identifies risk, suggest improvement.
+
+7. Cost:
+- AWS Budget: Set usage limit, receive alert when exceed limit
+- AWS Pricing calculator: Manually estimate cost based on resource you plan. Ex: 1 EC2 => 250$/month
+- AWS Cost Explorer: Cost analysis based on historical usage, help you understand, monitor, optimize AWS spending. Forecast of your spending next 12 months.
+- AWS cost allocation tags: Because AWS Cost Explorer only report cost for each service but not divide cost for each team, each project, each environment. Use cost allocation tag for each team, each project, then use AWS Cost Explorer will help you see each team spend how much for AWS.
+8. Storage (SSD save OS, boot from this disk, block storage, pay for time)
+- AWS EBS (Elastic Block Store), each EBS used for only 1 EC2, 1 EC2 can connect many EBS. Slow, cheap. Like C disk, save system
+- AWS EFS : Elastic File System, 1 EFS attach many instance, expensive (x3 EBS), fast,
+- AWS FSx: Manage file system like EFS, but use 3rd party file system like FSx for Windows File Server.
+9. Object storage (like Google Drive, can store file like object button cannot boot OS)
+- S3
+10. S3 Storage type:
+- S3 Glacier Deep Archive: Long time no use.
+
+11. DB:
+- SQL : RDS, Aurora (Serverless RDS, auto scale).
+- noSQL: DynamoDB, DocumentDB (serverless noSQL, auto scale)
+- Neptune: Graph DB.
+12. Big data:
+- Redshift: 
+- EMR (Elastic Map Reduce): 
+13. System design (quickly setup AWS Services for big system):
+- AWS Cloudformation (Infrastructor as a code): Code json to create, update resource. 
+- AWS Partner Solution (old name: AWS Quick Start): Repository of best practice AWS Cloudformation code. Update continuously from partners
+14. AWS service on for running low latency app:
+- AWS Outpost: Most expensive $$$$, bring AWS server to your data center, offers lowest latency
+- AWS Local Zones: $$$, bring AWS server to your city (Large metropolitan)
+- AWS Wavelength: $$, bring AWS server to your network provider (5G, mobile network, ultra low latency ...). Only mobile -> 4G/5G -> Mobile network support Wavelength. Mobile -> Wifi -> Internet not use Wavelength.
+- AWS Snowball edge: $, bring mini computer to your home, Run offline without internet, not provide all service like Outpost. Used for data transfer, compute in somewhere don't have internet. 
+15. AWS Security:
+- AWS Security Group config security for EC2
+- AWS NACL config security for VPC.
+- AWS Inspector automatically check your workload (EC2, Lambda) for security risk
+- 

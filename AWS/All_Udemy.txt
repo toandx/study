@@ -1,0 +1,1021 @@
+1.	What is Cloud Computing?
+Cloud Computing is the on demand delivery of computer power, db storage, applications and other IT resources. Pay as you go pricing. Simple way to access servers, storage, db and set of app, without direct active management of user.
+2.	5 characteristic of Cloud Computing?
+-	On Demand Self Service: User can provision resource and use them without human interaction (don’t need wait for admin approve, buy more server),
+-	Broad network access: Resource available over network, can be accessed by diverse client
+-	Multi tenancy and resource pooling:  Multi customer share same infrastructure with security and privacy, use same physical resource.
+-	Rapid elasticity and scability: Quickly, easy to scale, acquire and release resource.
+-	Measure service: Usage is measured correctly what they have used.
+3.	What is AWS Data Pipeline? AWS data pipeline let you automate the movement and transformation data of data between AWS storage (S3, RDS, DynamoDB) and on-premises data source
+4.	What is AWS Data Exchange? AWS Data exchange let you find, subscribe to, and use third-party data in the cloud. Subscribed datasets are delivered directly into your AWS account (often into S3).
+5.	What is Amazon Inspector? Amazon Inspector is a security assessment service from AWS that helps you automatically check your workloads for security risk. It scan EC2, Lambda instance to identify risk
+6.	What is AWS Cost Explorer? AWS Cost Explorer is a cost analysis and visualization tool in AWS that helps you understand, monitor, and optimize your AWS spending and usage over time.
+7.	What is AWS Budget? AWS Budgets is an AWS service that lets you set custom cost and usage limits for your AWS resources and receive alerts when you exceed (or are forecasted to exceed) those limits.
+8.	6 advantage of cloud computing?
+-	Trade capital expense (CAPEX) for operational expense (OPEX) (pay only when you use, don’t have to buy server).
+-	Benefit of massive economy of scale (Many customer use AWS, AWS is more efficient, recude cost)
+-	Stop guessing capacity: Don’t have to plan capacity and buy expensive hardware, scale base on usage
+-	Increase speed and agility
+-	Stop spend money to run and maintain data center
+-	Go global in minutes 
+9.	Problem solve by cloud?
+-	Flexibility: Change resource type when needed
+-	Cost Effectiveness: Pay as you go
+-	Scalability: Accommodate large load by use stronger hardware
+-	Elasticity: Scale in, scale out when needed,
+-	High availability and fault tolerance: Build across data center
+10.	How many type of Cloud computing?
+-	Infrastructure as a server (IaaS): Provide building block (network, computer, data storage), highest level of flexibility, easy parallel with traditional on-premises (local) server. User manage: Application, data, runtime, middle ware, OS. Ex: AWS EC2, 
+-	Platform as a Service (Paas): No need to manage underlying infrastructure, focus on deployment and manage your app. Ex: AWS Elastic Beanstalk. With Elastic Beanstalk, user select platform, Java, Python, NodeJS and run. User manager: Application, data
+-	Software as a Service: Completed product is run and managed by Service Provider. Ex: Google Mail, Drive, AWS Lambda. User manage nothing
+11.	How to calculate price for AWS?
+-	With Compute: Pay for compute time
+-	With Storage: Pay for data storage in cloud
+-	With data transfer: Data in is free, data out 
+12.	What is the different between AWS Elastic Beanstalk and AWS Lambda?
+-	Beanstalk is Platform as a service (Paas) vs Lambda is Function as a service (Faas)
+-	Beanstalk run continuously but Lambda run when has event, request, message
+-	Beanstalk pay for EC2 instance but Lambda pay for compute time
+-	Beanstalk scale by adding EC2 instance, slower but Lambda auto scale by number of request
+13.	What is AWS usecase?
+-	Build sophisticated (complex), scalable app.
+-	Apply for multi business (enterprise IT, backup and storage, Big Data analysis)
+14.	How to select AWS Region?
+-	 AWS Region is cluster of many Availability Zone. Each AZ contain many data centers. Most AWS services are region scoped (When use old service in new region will like first time). 
+-	Region need comply data governance and legal requirement: Government want data not go outside their country, data never leave region without permission.
+-	Proximity to customer: Closer, reduce latency
+-	Available service in region: Not all region has all services
+-	Pricing: Price is different between server, it show clearly in pricing page.
+-	Not capacity availability,  because you can store unlimited data, deploy unlimited EC2 instance. 
+15.	What is AWS Availability zone? Each region has many discfrete availability zone (min 3, max 6). AZ in one region is separate from other, isolated from disaster.For example: Region ap-southeast-2 has 3 AZ: ap-southeast-2a,ap-southeast-2b, ap-southeast-2c
+16.	What is AWS Edge Location (AWS Point of Presence)? It is a part of AWS Cloudfront, Help content is delivered to end user with lower latency
+17.	List AWS Global service and AWS Region Scoped service?
+-	AWS Global Service: AWS IAM, Route 53 (DNS Service), Cloudfront (CDN), WAF (Firewall)
+-	AWS Region scoped service: EC2 (IaaS), Elastic Beanstalk (PaaS), Lambda (FaaS), Rekognition (SaaS, vision AI)
+18.	Shard Responsibility Model Diagram? Customer in charge of security in the cloud (what you put in cloud, data encryption, IAM roles, config firewall. AWS in charge of security of cloud, physical server, hardware maintain. 
+19.	AWS acceptable user policy:
+-	No illegal, harmful, offensive (xúc phạm) use, content
+-	No security violation
+-	No abuse (use too much) network, email, message
+20.	What is IAM? IAM is identity access management. Create 1 root account, many IAM user, user can be grouped. Group can contain only user, cann’t contain other group. Some user don’t have to belong to a group. User also can belong to multiple group. User and group can be assigned permission by JSON document called policies. AWS permission principle: Don’t give more permission than a user need.
+21.	How many IAM Security Tools? 
+-	IAM Credentials Report (account-level): A report list all account and status of their various credentials (use MFA, access key or not, long time don’t change pw)
+-	IAM Access Advisor (user level): Access advisor show service permission granted to user and last accessed time. Ex: User use this to revise policies. User can access 50 services but only use 3 service.
+22.	What is Cloud Shell ? Cloud Shell is terminal in AWS, mainly used to run AWS CLI command.
+23.	How many EC2 instance type ?
+-	EC2 is used for many purpose: General Purpose, Compute Optimized, Memory Optimized (DB, Web cache, In-memory DB),, Accelerated Computing, Storage Optimized (Data warehouse, DB, distributed file system), HPC Optimized (High Performance Computing = HPC), Instance Feature, Measuring instance, Performance.
+-	EC2 naming convention: m5.2xlarge has m (instance type), 5 (generation), 2xlarge (size with instance class). T2.micro has instance t2, 1 instance micro
+-	Instance type: Memory Optimized (DB, Web cache, In-memory DB), Storage Optimized (Data warehouse, DB, distributed file system), HPC Optimized (High Performance Computing = HPC)
+24.	How many EC2 instance purchasing option? 
+-	On demand instance: Short workload, predictable pricing, pay by second
+-	Reversed: Reversed for 1 or  3 years, long workload. Can convert instance
+-	Saving plan: Commit an amount of usage, long workload
+-	Spot instance: Short workload, cheap but can lose instance 
+-	Dedicated host: Book entire physical server, control instance placement
+-	Dedicated instance: No other customer share your hardware
+-	Capacity Reservation: Reserve capacity in a specific AZ in any duration.
+25.	What about the price of EC2 instance purchasing option?
+-	Spot instance: Cheapest option. Discount up to 90%, most cost efficient. Instance can be lose any time, work need resilient to failure.
+-	On Demand instance: Highest cost but no upfront payment, no long term commitment. Recommended for short term, un interrupted work load.
+-	Reversed instance (like Saving Plan): Up to 72%  discount compare with On Demand. You can select payment option: No upfront, partial upfront, full upfront. Can buy and sell in reversed instance marketplace. Need select region scope.
+-	Dedicated host: Most expensive. A physical server for you only. Allow you address compliance requirement. Pay for host
+-	Dedicated instance: When you need physical isolation but don’t need custom licensing. Pay for instance. 
+
+26.	What is share responsibility for EC2? 
+-	AWS responsible for: Infrastructure (Global network security), replace faulty hardware, comply validation rule, isolation physical server
+-	User responsible for: Define security group, IAM roles, assign IAM User access management, update OS, install software, data security
+27.	What is Security Group?
+-	Security group is firewall control how traffic is allowed into (inbound) or out (outbound) of EC2 instance, authorised IP range
+-	Default outbound rule. EC2 instance can access any IP, port. Default inbound rule, none IP can access instance.
+-	1 Security Group can be apply for multiple EC2 instance. 1 EC2 instance can have many security group too.
+-	Security Group apply for Region. If use in new Region, need create new Security Group
+-	If app timeout, it security group issue. If app app response connection refused, it is application error or app is not launched. Security group still work OK.
+28. Security Group and Classic Port overview?
+-	22 = SSH (Secure Shell), SFTP (Secured File Transfer Protocol)
+-	21 = FTP (File transfer protocol)
+-	80 = HTTP
+-	443 = HTTPS (google.com:443 auto return google.com, google.com:22 return The site cannot be reached)
+-	3389 = RDP (Remote Desktop Protocol) 
+
+EC2 Instance Storage
+30. What service can be used for Automate Image Management Process? EC2 Image Builder
+31. What is EBS?
+-	EBS is Elastic Block Store volume, is network drive you can attach to your instance. It allow instance keep data, even after their instance termination. 
+-	1 EBS can only be mounted to 1 instance at a time but 1 instance can attach many EBS at a time. Used in 1 Availibility Zone, EBS in AZ a can not attach to instance in AZ b.
+-	Create EBS when create EC2 instance. 1 EBS can be not attached to any instance. 
+32. What is EBS Snapshot? 
+-	EBS snapshot make backup of EBS. Not need to detach EBS to do snapshot, but recommend. 
+-	Can copy EBS Snapshot between EBS in different region, AZ. From EBS, create backup snapshot, restore snapshot to EBS in another region. 
+-	Move snapshot to EBS Snapshot archive save up to 75% money but take 24 to 72 hours for restoring archive.
+-	EBS Snapshot have Recycle bin. User can define retention (from 1 day to 1 year)
+33. What is AMI? 
+-	AMI is Amazon Machine Image
+-	AMI help custom EC2 instance, add config, software, OS. Create new instance with faster boot time, config time because software is pre-packaged.
+-	AMI build for 1 region, but can be copy to another region.
+-	You can launch EC2 instance from: Public AMI (AWS build, like Linux AWS), your AMI (You make, maintain themself), Market place AMI (Buy from another, can sell your AMI)
+34. What is EC2 Image Builder?
+-	EC2 Image Builder used to create virtual machine or container images. It used to create, maintain, validate, test EC2 AMIs.
+-	EC2 Image Builder is free service, only pay for instance, store AMI . Can be run on schedule (weekly, whenever package update, …) 
+35. What is EC2 instance store?
+-	When use EBS but user need higher I/O performance, can use EC2 instance store.
+-	EC2 Instance Store lost data if terminate EC2 instance (EBS keep data).
+-	EC2 instance store often used for cache, buffer, temporary content, scratch data
+36. What is EFS? 
+-	EFS is Elastic File System. It used to managed Network file system, can be mounted on 100 EC2 (EBS can attach 1 EC2, Instance store has risk loss data), in multi AZ.
+-	EFS is expensive (x3 gp2 EBS), high available, scalable, pay per use, no capacity planning.
+-	To optimize cost for infrequent access, can use EFS-IA (Infrequent Access), up to 92% lower cost compared to standard EFS
+-	EFS will automatically move file no access (read, write for long time) to EFS-IA after you enable EFS-IA and config Life cycle policy. Next time when you access this file, auto put back from EFS-IA to EFS standard.
+37. What is Amazon FSx?
+-	If you don’t want to use EBS, EFS, FSx used to manage file system with 3rd party high performance file system.For ex: FSx for Windows File Server, FSx for Lustre
+-	FSx for Lustre is fully managed, high performance, scalable file storage for High performance computer. Lustre is Linux cluster. Lustre can be access by corporate data center (client) or EC2 instance.FSx for Lustre actually link to AWS S3. 
+-	You can deploy FSx across 2 AZ, from Windows Client access Windows File Server,
+38.  What is Load Balancing? 
+-	Load balancer are server that forward internet traffic to multiple server, instance downstream (number request is small)
+39. Why should use load balancer? 
+-	 Spread load across many downstream instance
+-	 Regular health check, Seamlessly handle failure on downstream instance
+-	 Expose a single point to access (DNS) to your app, easily add SSL termination (HTTPS)
+-	High availability across zone. 
+40. What is Elastic Load Balancer?
+-	Elastic Load Balancer is managed load balancer. AWS take care of upgrade, maintain, high availability, only need a few config. 
+-	Elastic Load Balancer is name of service. Not type of Load Balancer. 
+-	Build your own load balancer is cheaper but take more effort to maintain, integration.
+-	4 kinds of Load balancer in AWS: Application Load Balancer (HTTP/HTTPS only, layer 7), Network Load Balancer (TCP/UDP protocol, layer 4), Gateway Load Balancer (GENEVE Protocol, Layer 3), Classic Load Balancer (Layer 4,7, retired in 2003).
+-	Load Balancer is not Auto Scaling Group. So, it cannot backend auto scaling. 
+41. What is the different between 3 kinds of Load Balancer in AWS:
+-	Application Load Balancer: Used for HTTP Routing Feature. Protocol HTTP/HTTPS.  User access static DNS, route to downstream instance.
+-	Network Load Balancer: Used to create static IP through Elastic IP. Protocol TCP/UDP. Network Load balancer can handle millions of requests  per second with low latency, ultra high performance.
+-	Gateway Load balancer: Route traffic to Firewall (Spring Security, login API). Check request to perform firewall feature. 
+42. What is goal of Auto Scaling Group?
+-	The load of app can change
+Auto Scaling Group used to:
+-	Scale out (add EC2 instance) to match increase load
+-	Scale in (remove EC2 instance) to match decrease load
+-	Ensure we have min or max number of machine running
+-	Automatically register new instance to load balancer.
+-	Replace unhealthy instance. 
+-	Cost saving.
+-	ASG not update EC2 instance type. From t2.media to t2.large
+43. How many Scaling Strategies in Auto Scaling Group (ASG) ?
+-	Manual Scaling: Update size ASG manually
+-	Dynamic Scaling: Respond to change demand
+-	Simple Step Scaling: When CPU>70%, CloudWatch triggered add 2 unit. When CPU<30%, CloudWatch triggered remove 1 unit
+-	Target tracking scaling: Add, remove instance to keep average CPU to stay around 40%.
+-	Schedule Scaling: Base on usage pattern, add unit from 7.00 AM to 5.00 PM.
+-	Predictive scaling: Use AI, ML to predict traffic to add, remove instance.
+44. What is the main purpose of High Availability in Cloud? Application thriving even in case of disaster.
+45. What is AWS S3 Usecase?
+-	Backup Storage, Disaster Recovery
+-	Hybrid Cloud Storage
+-	Data Lake and Big Data Analytics
+-	Software Delivery (Link software download update)
+-	Static Web
+-	Application Hosting
+-	S3 save file in Bucket (top level), store object (file) in bucket
+-	Each bucket has global unique name (all account, all region)
+-	Bucket is created in region
+-	Objects (files) has key, value, metadata. Key is full path of file in S3 bucket. Ex: s3://mybucket/folder/file.txt
+-	Max Object size is 5.000 GB (5 TB)
+-	If upload file more than 5 GB, must use multi part file upload. Object have meta data (list key/value pair, system metadata), tags, version ID
+46. What is S3 Storage Class ?
+-	S3 standard - General Purpose
+-	S3 standard Infrequent Access (IA): Lower cost, less frequently access, but require rapid access when needed. 
+-	S3 One zone Infrequent Access. Has good retrieval performance. Used for store data infrequent access but can regenerate easily. So, if 1 AZ is attack, we can easily regenerate data. 
+-	S3 Glacier Instant Retrieval: Store data that is not used frequently with lower cost but need fast access for backup. Pay for storage and retrieval data. Get data in millisecond, min storage data for 90 days
+-	S3 Glacier Flexible Retrieval: Get data select mode:Expedited (1 to 5 min), Standard ( 3 to 5 hours), bulk (5 to 12h - free). Min storage data for 90 days
+-	S3 Glacier Deep Archive: Get data select mode: Standard (12h), bulk (48h),min storage for 180 days. Most cost effective.
+-	All S3 Glacier class is used for storing backup data use HDD so get data slowly but save data in many AZ, high availability. 
+-	S3 Intelligent Tiering: Move object automatically between Access Tiers base on usage. Access Tiers are: Frequent Access Tier (default), Infrequent Access Tier (not access 30 days), Archive Instant Access Tier (not access 90 days), Archive Access Tier (90 to 700+ days), Deep Archive Access tier (180 to 700+ days).
+-	System can auto move between class with S3 Lifecycle Configuration, Lifecycle rule.
+47. How many S3 Encryption type?
+-	Server Side encryption: User upload file to S3, S3 server encrypt file after receiving it. Default enable
+-	Client Side encryption: User encrypt file before upload to S3. Need install AWS SDK
+48. What is IAM Access Analyzer for S3?
+-	IAM Access Analyzer is tool ensure that only intent people have access to S3 bucket. Analyzer Bucket Policy, S3 ACL , S3 Access Point Policy.
+49. What is shared responsibility Model for S3?
+-	AWS in charge of : Infrastructure (global security, durability, availability, prevent loss data), configuration and analysis vulnerability, comply validation.
+-	User in charge of: Config S3 Versioning, S3 Bucket Policies, S3 Replication setup, logging and monitoring, config S3 Storage Class, Data encryption.
+50. What is AWS Snowball? 
+-	Snowball is highly secure, portable physical devices to collect and process data at the edge, and migrate data into and out of AWS. It help migrate up to Petabytes of data
+-	2 type of Snowball: Snowball Storage Optimized, Snowball Compute Optimized. 
+-	To transfer 1 PB with 10 Gbps , need 12 days. Because network limits, need Snowball device. 
+51. What is Edge Computing?
+-	In a truck on road, a ship on sea, have limited internet and no access to computing power, we have Snowball Edge device to edge computing. We can run EC2 instance or Lambda function at the edge.
+-	Price for Snow ball Edge: Pay for device usage and data transfer out of AWS. Data in is free. Include one time service fee per job. 10 day usage for Snowball 80 TB or 15 day of usage for Snowball 210 TB. Freeship. 
+-	You can commit usage for 1 year to 3 years. Upto 62% discounted pricing.
+52. What is hybrid cloud for storage?
+-	AWS push for hybrid cloud. Which have 1 part of infrastructure is on premises (local), 1 part is on the cloud.
+-	Due to: Long cloud migration, security requirement, comply requirement, IT strategy. 
+53. What is AWS Storage Cloud Native Option?
+-	Block storage: AWS EBS, EC2 instance store
+-	Network file system: AWS EFS
+-	Object storage: AWS S3, Glacier.
+54. What is AWS Storage Gateway?
+-	It is bridge between on-premise (local) data and cloud data in S3.
+-	Hybrid storage service allow on-premises (local) to use AWS cloud easily, seamlessly.
+-	Type of Storage Gateway: File Gateway, Volume Gateway, Tape Gateway.
+-	If AWS Data Pipeline used to move data from local to AWS S3, Storage Gateway used for local app want to use both local data and cloud data S3 seamlessly, hybrid.
+55. What is AWS S3 Versioning?
+-	You can enable versioning at bucket level to version your file.
+-	Use versioning to: Protect against unintended delete (can restore version), easy rollback to previous version
+-	Any file is not version before enable versioning will have version “null”
+-	Suspending versioning don’t delete previous version
+56. What is AWS S3 Replication?
+-	CRR is Cross Region Replication (use for reduce latency, copy data to another region), SRR is Same Region Replication (used to live replication between prod and test server)
+-	To replication, must enable versioning in source and destination bucket. Bucket can be in different AWS account. 
+-	Need IAM Permission to read, write bucket. 
+57. What is AWS S3 Express One Zone?
+-	S3 Express One Zone is high performance but single AZ storage class.
+-	It used directory bucket, special type S3 bucket.
+-	Can handle 100.000 request / second with single digit milisecond latency. 
+-	Up to 10x better performance and 50% lower cost than S3 standard.
+-	Idea to relocate storage and compute to same AZ to reduce latency, network cost.
+-	Used for data sensitive app. Financial model, AI, ML, sensitive data 
+
+
+58. What is AWS RDS?
+-	RDS stand for relational database service. It allow to create DB in Cloud managed by AWS: Postgre, MySQL, MariaDB, Oracle, Microsoft SQL Server, IBM DB2, Aurora (AWS DB)
+59. What is advantage of using RDS vs deploy DB in EC2?
+-	RDS automate provisioning (provide) DB, update OS. 
+-	Have continuous backup, restore 
+-	Have monitor dashboard
+-	Multi AZ setup (Disaster Recovery)
+-	Read replicas for improved read performance
+-	Scaling capability (vertical and horizontal)
+-	Storage backed by EBS
+-	Cannot SSH to DB instance, all DB is managed by AWS
+60. What is Amazon Aurora?
+-	Aurora is a proprietary DB from AWS, support MySQL and PostgreSQL.
+-	Aurora is Cloud Optimized, 5x performance improvement over MySQL on RDS, 3x performance of Postgre on RDS
+-	Aurora storage auto grow from 10 GB to 256 TB.
+-	Aurora cost more than RDS (20% more).
+61. What is Amazon Aurora Serverless?
+-	AWS have serverless option of Aurora. Automate init DB and auto scaling base on actual usage
+-	No capacity planning
+-	Pay per second, can be more cost effective
+-	Use cases: Good for infrequent or unpredictable workload
+-	Least management.
+62. What is AWS Elastic Cache?
+-	Elastic Cache manage Redis or Mem cached.
+-	Cache are in memory DB with high performance, low latency. Help reduce load off DB for read intensive (heavy) workload.
+-	AWS take care of OS maintain, optimizations, setup, config, monitor, failure recovery and backup.
+63. What is AWS Dynamo DB?
+-	DynamoDB is fully managed, highly available with replication across 3 AZ.
+-	DynamoDB is NoSQL (key:value), can auto scale to massive (heavy) workload, distributed serverless DB (with RDS, ElasticCached, we need provision instance type)
+-	Can handle millions of request per second, trillion of rows (10^12), fast and consistent performance, single digit mili second latency. 
+-	AWS IAM use Dynamo DB for security, authorization and administration
+-	Low cost.
+-	User can select Standard or Infrequent Access (IA) table class for cost saving
+
+
+64. What is DynamoDB Accelerator - DAX?
+-	DAX is fully managed in-memory cache for DynamoDB (not like ElaticCache, in case can use Elastic Cache, should use DAX because DAX well integrated with Dynamo DB)
+-	DAX give 10x performance improvement (single digit micro second latency) when access DynamoDB table.
+-	Secure, highly scalable and highly available
+-	DAX is only used, well integrated with DynamoDB,while ElasticCache used for other DB.
+65. What is DynamoDB - Global Table ?
+-	Global Table make DynamoDB table accessible with low latency in multiple regions.
+-	Replicate table between multiple region. Provide read/write access to any AWS region. Active - active replication. 
+66. What is AWS Redshift?
+-	Redshift is DB base on PostgreSQL, but not used for Online Transaction Processing (OLTP), what RDS good for
+-	Redshift used for OLAP (Online Analytical Processing), Data analytics and Data Warehousing
+-	Load data once every hour, not second. Scale to PBs of data. 10x better performance than other data warehouse. 
+-	Storage data base on column, not row based
+-	Massively parallel query execution, highly available
+-	Pay as you go based on instance provisioned
+-	Have SQL interface to perform query
+-	Have BI Tool like AWS Quicksight or Tableau to create dashboard on top of data.
+67. What is AWS Redshift Serverless ?
+-	Redshift serverless allow run analytics workload without manage infrastructure
+-	Pay only for what you use
+-	Automatically provision and scale data warehouse underlying capacity
+-	Usecase: Reporting, dashboard, realtime analytics
+68. What is Amazon EMR?
+-	EMR is Elastic Map Reduce. 
+-	Map Reduce là cơ chế xử lý dữ liệu lớn một cách phân tán, chạy song song trên nhiều node. Gồm 2 bước chính: Map - Xử lý dữ liệu thô, chuyển về dạng Map. Reduce - tổng hợp Map, trả về kết quả. 
+-	EMR is not DB. It help creating Hadoop cluster (Big Data) to analyze and process big amount of data. 
+-	Hadoop is opensource framework, analyze big data in parallel on many machine (Hadoop cluster). When use EMR, the cluster can be made from hundreds of EC2 instances. 
+-	Amazon EMR also support Apache Spark, HBase, Presto, Flink
+-	EMR take care provide, config instance, auto scaling, integrated with spot instance. 
+-	Use case: Data processing, machine learning, web index, big data, …, 
+69. What is AWS Athena? 
+-	AWS Athena is serverless query service to perform analysis S3 Object. 
+-	Read CSV, Json, ORC, Avro, Parquet file, use SQL Query to query the file. 
+-	Diagram: User send Data -> S3 bucket. Amazon Athena query, analyze S3 bucket. Send Report, dashboard to Amazon Quicksight.
+-	Price: 5$ per TB data scanned. Can use compressed or columnar data for cost saving.
+-	Use case: Analyze, query VPC flow log, ELB Log, CloudTrail
+70. What is AWS QuickSight?
+-	QuickSight is serverless machine learning powered business intelligence service to create interactive dashboard.
+-	QuickSight is fast, auto scalable, embeddable, with per session pricing. 
+-	Use case: Business analytic, building visualizations, ad-hoc analysis, get business insight data.
+-	Integrated with RDS, Aurora (AWS SQL DB), Athena (SQL Query in CSV file), Redshift (Data Warehouse, complex query run in batch), S3, …
+71. What is AWS DocumentDB?
+-	DocumentDB is the AWS implementation for MongoDB, like Aurora is proprietary DB from AWS, a special version of MongoDB
+-	MongoDB is used to store, query and index JSON data. 
+-	Like Aurora, Document DB has storage auto grow in increment of 10 GBs. Fully managed, highly available with replication across 3 AZs.
+-	DocumentDB auto scale to workload with milions of request per second. 
+-	Compare with DynamoDB, Document DB is more expensive, design for complex query, not extreme throughput, flexible query than DynamoDB.
+72. What is Amazon Neptune?
+-	AWS Neptune is fully managed graph database (like social network,...)
+-	Highly available across 3 AZs, with up to 15 replicas
+-	Build and run app with highly connected datasets. Optimized for complex, hard query
+-	Can store billions of relation and query graph with milisecond latency. 
+-	Great for social network, knowledge graph (Wikipedia)
+73. What is Amazon Timestream?
+-	AWS Timestream is serverless time series DB (like chart stock price)
+-	AWS Timestream is fully managed, fast, scalable.
+-	Auto scale up/down to adjust capacity
+-	Store and analyze trillions of event per days.
+-	1000s time faster and 1/10 cost of relational DB.
+-	To analyze data in real time, can use time series analytic function to find pattern in DB.
+74. What is Amazon Managed Blockchain?
+-	BlockChain make it possible to build app where many part can execute transaction without the need for a trusted, central authority
+-	AWS managed blockchain is a managed service to: Join public blockchain network or create your scalable private network.
+-	AWS managed blockchain compatible with framework: Hyperledger fabric and Ethereum
+75. What is AWS Glue?
+-	AWS Glue is managed extract, transform, and load (ETL) service.
+-	ETL is helpful when we have dataset but not in right form, right format => ETL used to prepare and transform data. 
+-	Glue is fully serverless service. You take care data transformation, glue does the rest. 
+-	Example: Data in S3 bucket, RDS => Glue transform data, send to Redshift (handle big data in batch).
+-	Glue Data Catalog is Catalog of dataset, contain the column name, field name, file type, … can be used by AWS Athena, Redshift, EMR, 
+76. What is AWS DMS? 
+-	DMS is Database Migration Service, used to migrate data from one DB to another (Ex: From RDS to Aurora, …).
+-	To migrate data, 1 EC2 instance run AWS DMS will extract data from source DB and insert to targe DB. 
+-	AWS DMS quickly, securely migrate data to AWS , resilient, self healing. During migration, the source DB still remain available. 
+-	DMS support many type migration: Homogenous migration (migration same DB technology, Oracle to Oracle DB), Heterogeneous migration (different DB technology, MS SQL Server to Aurora). 
+77. RDS multi AZ main purpose is high availability, while RDS replicas main purpose is scalability is true or false? True
+78. What is Amazon ECR? ECR is Elastic Container Registry, save your private docker image for AWS (can be run by ECS or Fargate). 
+79. What is AWS ECS?
+-	ECS is Elastic Container Service. Used to launch docker container on AWS
+-	You must provision and maintain the infrastructure (EC2 instance). AWS take care of start / stop container, integrate with Application Load Balancer. 
+80. What is AWS Fargate?
+-	Fargate used to launch Docker container in AWS.
+-	You don’t provision the infrastructure (no EC2 instance to manage). AWS run container based on CPU / RAM you need. It’s serverless
+81. What is Amazon EKS?
+-	EKS is Elastic Kubernetes Service. EKS allow you to launch managed Kubernetes clusters on AWS. 
+-	Kubernetes is an open source system for management, deployment, and scaling of containerized apps (Docker). K8s help load balancing (routing traffic between many node), update container without downtime, handle when container crash.
+-	Container can be hosted on: EC2 instances, Fargate (Serverless).
+-	Because launch Kubernetes is quite hard, complex, AWS provide manage service AWS EKS  to manage K8s.
+-	Kubernetes is cloud agnostic, used anywhere - Azure, GCP, 
+82. What is serverless? 
+-	Serverless is a concept when developer don’t have to manage server anymore, like Function as a service
+-	Serverless service in AWS: Amazon S3, AWS Lambda, DynamoDB (NoSQL), Fargate (Docker).
+83. What is AWS Lambda ?
+-	Lambda has time limit (15 minutes), limit platform, limited temporary disk space. 
+-	With Lambda, you easy to get more resource per function (up to 10GB of RAM). also can use container in Lambda (Lambda Container Image), but Container still prefer ECS or Fargate than Lambda. 
+-	Lambda has virtual function (serverless function), but you cannot define min and max of EC2 instance running.
+-	Example: AWS CloudWatch Events EventBridge –trigger every 1 hour → Lambda Function.
+-	Price: 2 option (Pay per call or pay per duration).
+-	Pay per call: 1.000.000 first request is free, 0.2$ per 1 million request 
+-	Pay per duration: 400.000 GBs / month compute time if FREE. IF function use 1GB ram, 
+-	It’s usually very cheap to run AWS Lambda. 
+84. What is AWS API Gateway?
+-	AWS API Gateway is fully managed service for developer to easily create, publish, maintain, monitor and secure APIs. 
+-	AWS API Gateway is serverless and scalable. It support RESTful APIs and WebSocket APIs. Support for security, user authentication, API throttling, API Key, monitoring.
+-	Example: To build serverless API, but EC2, ECS is not serverless (You still have config CPU, ram, scale manually for EC2, ECS with EC2 launch type, you still have scale manually), so must use AWS Lamda or AWS Fargate but it not provide public API -> Use API Gateway integrated with AWS Lambda. 
+85. What is AWS Batch? 
+-	AWS Batch is fully managed batch processing service, allow batch processing at any scale.
+-	Efficiently run 100.000s computing batch job on AWS
+-	A batch job is a job run from start time to end time, not run continuous 24/7
+-	You only schedule batch job and AWS batch does the rest. AWS Batch provide right amount of compute / memory, dynamically run on EC2 instance or Spot instances. 
+-	Batch jobs are defined as Docker Image and run on ECS.
+-	AWS Batch is helpful for cost optimizations and focusing less on infrastructure
+86. Compare AWS Lambda vs AWS Batch?
+-	Lambda has time limit, platform limit but Batch has no time limit, can use any runtime platform, as long as it’s packaged as Docker image.
+-	Lambda has limited disk space but Batch use EBS / instance store, big memory
+-	Lambda is serverless but Batch use EC2, not serverless. But these Batch EC2 instance is managed by AWS, so don’t worry about scaling. 
+87. What is AWS Lightsail?
+-	AWS Lightsail provide virtual server, storage, DB, networking with low and predictable price.
+-	AWS Lightsail is simpler alternative to using EC2, RDS, ELB, RBS, Route53, … for people with little cloud experience, want to start quickly
+-	Can setup notification and monitoring of Lightsail resource
+-	Use case: Simple web app, Dev / Test environment
+-	Has high availability but no auto scaling, limited AWS integration.
+Section 11. Deployment and managing Infrastructure at Scale
+88. What is Cloud Formation?
+-	CloudFormation is a template outline AWS infrastructure. 
+-	Ex: CloudFormation template include: 2 EC2 instance, 1 Load Balancer,  1 S3 Bucket. Cloud Formation will create for you in right order. 
+89. How many benefits of AWS CloudFormation?
+-	Define Infrastructure as code. All resource are automatically created. Change infrastructure are reviewed through code. Can generate diagram of template automatically. Reuse template, documentation. You can see architecture diagram, relationship between component. 
+-	Cost: Can estimate cost using CloudFormation template. Quickly create, delete resource, create saving strategy (Ex: Auto delete resource at 5 PM, auto recreated at 8 AM)
+-	CloudFormation support almost all AWS resource. 
+
+
+90. What is AWS Cloud Development Kit (CDK)?
+-	Used to define Cloud Infrastructure by a familiar language like Js, typescript, python, java, .NET instead of using Cloud Formation (YAML format). Then, the code is compiled into a CloudFormation template (JSON / YAML). 
+-	You can deploy infrastructure and application runtime code together. Great for Lambda Function, Docker container in ECS / EKS.
+-	Ex: In Spring Boot server, add CDK to maven dependency, in Java code, config create EC2 instance, create S3 bucket. When build project, Spring Boot server run and config AWS infrastructure in same time. 
+91. What is AWS Beanstalk?
+-	Architect Web App 3 layer (tier) : User => Load Balancer (ELB) => Auto scaling group (Group EC2 instance) => DB, Cache (RDS, ElasticCache)
+-	Elastic Beanstalk is a development centric view of deploying an application on AWS. It uses all the component: EC2, ASG, ELB, RDS, …
+-	Beanstalk in Platform as a service (PaaS). CloudFormation, Beanstalk is free, but you need pay for underlying instance. 
+-	We still have full control over config. 
+-	Beanstalk will config instance, OS, deployment strategy is configurable but perform by Elastic Beanstalk.
+-	Elastic Beanstalk has load balancing and auto scaling. Application health monitoring and responsiveness in Beanstalk dashboard. 
+-	Developer only have to develop application code.
+-	3 architecture model: Single instance (for dev ser ver), LB + ASG model (for production and pre production web app), ASG only for non-web app production (worker).
+-	Beanstalk support many platform: Go, Java, .NET, NodeJS , Docker, PHP, …
+92. What is AWS Code Deploy?
+-	Code Deploy used to deploy application automatically
+-	Work with EC2 instance, on-premises server, hybrid server. 
+93. What is AWS CodeBuild?
+-	AWS CodeBuild used to build code, compile source code, run tests, produces package that are ready to be deployed (by CodeDeploy for ex)
+-	CodeBuild get code from AWS CodeCommit, run script, build code 
+-	Benefit: Code Build is serverless, fully managed. Continuously scalable, highly available, secure, pay as you go, only pay for build time
+-	User only need develop. Code build every time push to CodeCommit. 
+94. What is AWS CodePipeline?
+-	CodePipeline connect AWS CodeCommit and AWS CodeBuild, make code automatically pushed to production. 
+-	CodePipeline take the code from CodeCommit, build in CodeBuild, test, provision server, deploy in CodeDeploy. Used to CICD (Continous Integration & Continuous Delivery).
+-	Benefit of CodePipeline: Fully managed, fast delivery and rapid updates.
+
+95. What is AWS CodeArtifact?
+-	Software package depend on each other to build (like Maven, Gradle, Pip, npm,  …)
+-	Artifact management used to store and get dependencies.
+-	AWS CodeArtifact is a secure, scalable, cost-effective artifact management for software development
+-	Developer and CodeBuild can get dependencies directly from CodeArtifact.
+96. What is AWS System Manager (SSM) ?
+-	SSM help you manage your EC2 and on premises (local) system at scale.
+-	Work with Linux, Windows, MacOS, Raspberry Pi OS 
+-	To use SSM, need to install SSM agent into the system we control (Both EC2 Cloud or local VM, installed by default on Amazon Linux AMI)
+97. What is most important feature of AWS System Manager (SSM) ?
+-	Patching automation for enhanced compliance
+-	Run commands across an entire all servers
+-	Store parameter config with SSM Parameter Store
+-	Run command, patch and configure all server consistently.
+98. What is AWS SSM Session Manager?
+-	SSM (AWS System Manager) Session Manager allow you to start a secure shell on EC2 and local server.
+-	No need SSH access, SSH key, bastion host, port 22 => Better security
+-	User => Session Manager => SSM Agent => EC2 instance. 
+-	3 ways to connect EC2: SSH, EC2 instance connect, AWS Session Manager (need config IAM role). 
+99. What is SSM Parameter Store ?
+-	Used to store configuration and secret ( API Key, password, …) securely on AWS. 
+-	It’s serverless, scalable, durable, easy to use
+-	Can control access to each parameter in Parameter Store by IAM
+-	Parameter store has version tracking and encryption (optional) . 
+110. What is AWS Route53?
+-	Route53 is managed DNS (Domain Name System), client send URL, DNS return IP
+-	Feature of Route 53: DNS, Health check, Routing Policy, Domain Registration. 
+111. How many type of Routing Policy in AWS Route53?
+-	Simple routing policy: No health check, Route53 only send IP
+-	Weighted Routing Policy: Assign weight for EC2 instance (Ex: 70,30), DNS load balance 70% traffic to first instance, 30% traffic to second instance
+-	Latency Routing Policy: Look at user location, find server closet to user to minimize the latency
+-	Failover Routing policy: Used for disaster recovery, has Primary EC2 instance and Failover EC2 instance. If health check in Primary instance fail, will redirect to Failover instance
+112. What is AWS CloudFront?
+-	CloudFront is Content Delivery Network (CDN), improve read performance by caching content at the edge location.
+-	CloudFront integration with Shield, AWS Web Application Firewall (WAF), prevent DDos
+-	Ex: Web on S3 in Vietnam, but User in USA. First user request content from USA Edge Location and CloudFront get data from Vietnam, cache content. Another user can use CloudFront cache data
+113. How many type of origin (server) can use CloudFront?
+-	S3 bucket: To distribute file, cache them. Upload file to S3. Secured using Origin Access Control (OAC)
+-	VPC Origin: For application hosted in VPC private subnet. Application Load Balancer, Network Load Balancer, EC2 instance.
+-	Custom Origin (HTTP): S3 Website, any HTTP backend
+114. What is the different between CloudFront vs S3 Cross Region Replication?
+-	CloudFront is global but S3 need setup for each region, not global
+-	CloudFront great for static content that must be available everywhere
+-	S3 update file near realtime, read only. Great for dynamic content need to be available at low latency in few region.
+115. What is S3 Transfer Acceleration?
+-	S3 Transfer Acceleration used to increase transfer speed by transfer file to an AWS edge location which will forward data to S3 bucket in target region. 
+-	Ex: File in USA => Edge location in USA ===Fast forward by private AWS===> S3 bucket in Vietnam
+116. What is AWS Global Accelerator?
+-	AWS Global Accelerator improve global application availability and performance using the AWS global network
+-	Routing request through the AWS internal network, optimize the route about 60%
+-	USA User => ( USA Edge Location => India server) Public ALB
+117. What is the different between CloudFront and AWS Global Accelerator?
+-	Both use AWS global network and edge location
+-	Both integrate with AWS Shield for DDos protection
+-	CloudFront cache content to improve performance but AWS Global Accelerator no caching, improve performance for a wide range of app over TCP or UDP, improve network. 
+-	CloudFront good for HTTP use cases require static IP address
+-	CloudFront good for HTTP use cases require deterministic, fast regional failover.
+-	Tool test speed: speedtest.globalaccelerator.aws
+118. What is AWS Outposts?
+-	Hybrid Cloud is app run both Cloud Server and on-premises (local) server.
+-	AWS Outposts are “server racks” that offers the same AWS infrastructure, services, API and tool to build your app local just as in the cloud.
+-	Service work on Outposts: EC2, EBS, S3, EKS, ECS, RDS, EMR (Elastic Map Reduce)
+-	AWS will step and manage “Outposts Racks” within local infrastructe.
+-	When run EC2 instance in your local data center, you are responsible for security
+119. What is benefits of AWS Outposts:
+-	Low latency access to local system
+-	Local data processing, data not go outside local
+-	Easy migrate from local to cloud
+-	Fully managed service
+120. What is AWS WaveLength?
+-	WaveLength Zone are infrastructure deployments embedded within the telecommunication provider’s datacenters at the edge of 5G network. 
+-	Bring AWS services to the edge of 5G network
+-	High bandwidth and secure connect to parent AWS region
+-	No additional charges or service aggrements
+121. What is AWS Local Zones ?
+-	Local Zone place AWS compute, storage, DB and other selected AWS services closer to end user to run latency sensitive app. 
+-	Idea is extend AWS region to one or more location, one or more AZ. LocalZone has basic service EC2, ECS, RDS, RBS, ElasticCache, Direct Connect…
+-	We cannot request AWS to build Local Zone, we only can select where to use LocalZone
+-	Price of LocalZone is higher than common AWS region. 
+122. What is AWS Kinesis? 
+-	Kinesis is real time big data streaming. It is managed service to collect, process and analyze real time streaming data at any scale. 
+-	AWS Kinesis Data Stream is low latency streaming to ingest (get) data at scale from 100.000 of source
+-	Amazon Data Firehose: Load Kinesis Data Stream into AWS S3, RedShift, OpenSearch, …
+-	Ex: Data Source (IoT Device, Logs, Data Stream) ==send to => Amazon Kinesis Data Stream ==analyze=>  Amazon Data Firehose ==send to=> AWS S3, RedShift.
+123. What is Amazon MQ?
+-	When SNS, SQS is cloud message service then Amazon MQ is managed message broker service, used to manage traditional message broker like RabitMQ, Apache ActiveMQ, used when user need to use open protocol such as MQTT, AMQP, STOMP. 
+-	AWS MQ is not serverless, not ultra scalable. Amazon MQ can run in Multi AZ with failover. 
+-	Amazon MQ has both queue feature (like SQS) and topic feature (like SNS)
+124. What is AWS SQS ? 
+-	SQS is Simple Queue Service, used to decouple app.
+-	Many producer send message => SQS Queue => Many consumer get message, delete
+-	AWS SQS is serverless (fully managed service), scale from 1 to 10.000s message per second
+-	Default time to store message: 4 day, maximum 14 days
+-	No limit how many message can be in queue
+-	Message are deleted after consumer read.
+-	Low latency (<10 ms on publish and receive)
+-	Consumer share the work to read message and scale horizontally.
+-	AWS SQS has 2 types: Standard Queue (not keep order, throughput very high) and FIFO queue (keep FIFO order, throughput limited)
+125. What is AWS SNS ?
+-	AWS SNS is Simple Notification Service. Receive message, immediately send to subscriber, not store message
+-	Publisher send message => SNS Topic => Many subscribers get all message from topic
+-	Ex: SNS Publisher  => SNS Topic => AWS SQS, AWS Lambda, Email, …
+-	Up to 12.500.000 subscriber / topic, 100.000 topics / account
+126. What is AWS CloudWatch Metrics ? CloudWatch provide metrics for all service in AWS to monitor CPU, Ram, Network, … Billing metric data is store at region us-east-1
+127. How many importance metrics of CloudWatch ?
+-	EC2 instance: CPU, status, Network (not RAM). Default 5 min
+-	EBS volume: Amount Disk read / write
+-	S3 Buckets: Bucket size, num of object, num request done to bucket
+-	Billing: Total estimated charge (only in us-east-1)
+-	Service Limit: How much using a service API
+-	Custom Metrics: Define your metrics.
+128. What is AWS CloudWatch Alarms?
+-	CloudWatch Alarm used to trigger notification when a metric goes above a threshold
+-	Alarms action can be: Auto scaling (increase, decrease number EC2 instance), EC2 action (stop, reboot, … EC2 instance), SNS (Send notification to SNS topic)
+-	Can choose the time period (10 min, 1 hour, …) to evaluate alarm.
+-	Alarm status are: OK, INSUFFICIENT_DATA, ALARM.
+129. What is AWS CloudWatch Logs?
+-	CloudWatch Log collect log file. 
+-	CloudWatch can collect log from: EC2, Elastic Beanstalk, ECS, Lambda, CloudTrail, Route53 (log DNS query).
+-	Enable real time monitoring of log. Adjustable CloudWatch Log retention (store log for 1 week, 30 days, 1 year , …) . Useful to search long term data. 
+-	By default, EC2 don’t send log to CloudWatch. To read log EC2, must run CloudWatch agent on EC2, config IAM to get log. 
+130. What is AWS CloudTrail?
+-	CloudTrail store history of events / API calls made within AWS account by: Console, SDK, CLI (Command Line Interface), AWS Service.
+-	CloudTrail provide governance (management), compliance and audit for your AWS account
+-	CloudTrail is default enable, can be applied to all region (default) or single region.
+-	Can put logs from CloudTrail into CloudWatch or S3.
+-	If a resource is deleted in AWS, who deleted it? investigate CloudTrail first.
+131. What is AWS Xray?
+-	To debug in Prod, need analysis log. If system is a big monolith server, it’s easy. But if system is microservice, contain many distributed service, it ‘s hard. Log format is different between many service and log analysis it hard. To solve this problem, AWS Xray have visual analysis your of application. 
+132. What is AWS Xray advantage ?
+-	Find error and exception.
+-	Find service issue
+-	Understand dependencies in microservice architecture
+-	Troubleshooting (solve incident) performance (bottlenecks)
+-	Review request behavior
+-	Check Do we reply on time for all request?, meet service level agreement (SLA)
+-	Where I am throttled? What service?  (bottlenecks)
+-	Identify what user are impacted ? 
+133. What is AWS CodeGuru? 
+-	CodeGuru is an ML- powered service (AI) for automated code reviews and application performance recommendations.
+-	CodeGuru support Java, Python. Integrate with Github, Bitbucket, AWS CodeCommit. 
+134. What is main function of AWS CodeGuru? 
+-	Reviewer: Automated code review (detect bug, memory leak when read code). Review for each commit. 
+-	Profiler: Provider visibility / recommendations about app performance during runtime (product). Abnormally detection. Identify and remove code inefficiencies, improve app performance. Decrease Compute cost. Provide HEAP memory summary. Support both cloud and local server. Minimal overhead on app. 
+135. What is AWS Health Dashboard ? 
+-	AWS Health Dashboard for Service History show all region and all service health. Previously called AWS Service Health Dashboard.
+-	AWS Health Dashboard for your account previously call AWS Personal Health Dashboard. Provide alerts and remediation guide when problem may impact you, give personalize view about performance and availability of AWS service for your AWS resource. 
+-	AWS Health Dashboard for your account display related and timely information to help you manage event and provide notification to help you make plan for activities.. Can aggregate data from an entire AWS organization. 
+—-----------------------------------VPC & Networking —--------------------------------------------------
+136. What is IPv4, IPv6?
+-	IPv4 is Internet Protocol verson 4
+-	IPv4 has 4 byte, 2^(8*4)=4.3 billion IP address
+-	EC2 instances gets a new public IP address every time stop and start.
+-	Private IPv4 can only be used on private network (LAN), is const for EC2 instance even if you start/stop them.
+-	AWS provide AWS Elastic IP allow you to use const public IPv4 address for EC2 instance. Charged 0.005$ / hour.
+-	 IPv6 has 2^128 = 3.4 *10^38 IP address
+-	 All IP in IPv6 is public (no private), free.
+
+127. What is VPC, Subnet?
+-	VPC is Virtual Private Cloud. It is private network to deploy resource in. Each VPC linked to a specific region, so if you have many region, you have multiple VPC. But VPC can go across 2 or 3 AZ. 
+-	Subnet is a part of VPC, allow to partition network inside VPC. Subnet is AZ resource. 2 type of subnet: Public Subnet (Can access from internet, Ex: EC2, Load Balancer), private subnet (cannot access from internet, Ex: DB, need secure)
+-	To define access to internet and between subnet, we use Route Table. 
+-	AWS Cloud has Region. Region has VPC. VPC has VPC CIDR Range (Range of IP address allowed in VPC). 
+-	If EC2 instance in Public Subnet need access Internet, need create Internet Gateway (not API Gateway), config Public Subnet has a route table to Internet Gateway. 
+-	If EC2 instance in Private Subnet need access Internet, need create NAT Gateways (AWS managed) or NAT Instances in Public Subnet, then create route from EC2 to NAT Gateway and from NAT Gateway to Internet Gateway. 
+127.1. What is the different between NAT Instance and NAT Gateway?
+-	Both used to connect from EC2 instance in private subnet to Internet
+-	NAT Instance is EC2 instance act as NAT but NAT Gateway is AWS Managed NAT service.
+-	NAT instance is scale, maintain manually but NAT Gateway is Serverless, auto scale, maintain.
+-	With Low traffic, NAT instance cheaper, with high traffic, NAT Gateway cheaper.
+128. What is Network ACL and Security Group  in AWS?
+-	Network ACL (Access Control List) is a firewall which controls traffic from and to subnet. 
+-	Network ACL have ALLOW and DENY rule, attach Subnet. Rule only include IP address.
+-	Security Group is a firewall that control traffic to and from EC2 instance. 
+129. Compare different between Network ACL and Security Group?
+-	NACL operate at subnet level | Security Group operate at EC2 instance level.
+-	NACL support allow rule and deny rule | Security Group support allow rule.
+-	Security Group: Inbound traffic denied by default, need add allow rule to open traffic. Outbound rule allowed by default. You can remove default outbound rule, add allow rule, then outbound for every IP else is denied automatically. 
+-	Stateful là trạng thái được ghi nhớ. Ex: In Security Group, if allow inbound traffic, system auto remember that the outbound traffic to response this request also is allowed => Stateful.
+-	NACL is stateless, if send request is allowed, response traffic must be explicitly allowed by rule, if not, response traffic is denied | Security Group is stateful, return traffic is automatically allowed, regardless of any rule
+-	NACL process rule in order | Security Group evaluate all rule
+-	NACL auto apply to all instance in subnet | Security Group apply to an instance if user specifies the security when launch instance or attach security group to instance later.
+130. What is AWS VPC Flow Logs?
+-	VPC Flow Logs capture information about IP traffic going into your interface. Ex: VPC Flow Logs, Subnet Flow Logs, Elastic Network Interface Flow Logs. 
+-	VPC Flow Logs help to monitor and troubleshoot (fix incident) connectivity issue. Ex: Subnet cannot connect to Internet. 
+-	Flow Logs capture network information from AWS Service: Elastic Load Balancer, Elastic Cache, RDS, …Save log to S3, CloudWatch Logs, AWS Data Firehose
+131. What is VPC Peering?
+-	VPC Peering used to connect 2 VPC, privately using AWS network. Make 2 VPC behave as if they were in the same network. 
+-	You need to make sure that CIDR (IP address range) not overlap. 
+-	VPC Peering is not transitive. If VPC A peering VPC B, VPC A peering VPC C then VPC B still cannot talk to VPC C. If you want VPC B connect VPC C, need add new VPC Peering from B -> C
+132. What is VPC Endpoint?
+-	All AWS Service are public. VPC Endpoint allow you to connect to AWS service using a private network instead of the public internet network. 
+-	VPC Endpoint help you access AWS Service with enhanced security and lower latency. 
+133. How many Type of VPC Endpoint?
+-	VPC Endpoint Gateway is for AWS S3 and Dynamo DB only. Ex: EC2 instance in Private Subnet of VPC can connect to S3, Dynamo DB over VPC Endpoint Gateway. 
+-	VPC Endpoint Interface: For any other service (all, include S3, Dynamo DB). Ex: EC2 connect to CloudWatch, create custom metric from EC2 to CloudWatch. 
+134. What is AWS PrivateLink?
+-	AWS PrivateLink is from VPC Endpoint Services family. 
+-	From VPC A, you need call API, S3, … from VPC B. Private Link has most secure & scalable way to expose a service to 1000s of VPCs.
+-	Does not require VPC peering, internet gateway, NAT, route tables …
+-	Requires a network load balancer in Service VPC and Elastic Network Interface (ENI) in Customer VPC. 
+-	Application Service -> Network Load Balancer -> Elastic Network Interface -> Consumer Application. Network Load Balancer connect to ENI by AWS Private Link.
+135. Compare Site to Site VPN vs Direct Connect?
+-	Both Site to Site VPN and Direct Connect used to connect from local server, data center to AWS VPC. 
+-	With Site to Site VPN, local VPN send data over public internet, data automatically encrypted.
+-	With Direct Connect, build a isolated physical connection between local server and AWS VPC. More expensive but private, secure and fast, goes over private network. Take long time to establish connect. 
+-	To use Site to Site VPN, need Customer Gateway and Virtual Private Gateway. Ex: Local data center => Customer Gateway (CGW) ===Site2SiteVPN==> Virtual Private Gateway (VGW) => Private Subnet in  AWS VPC.
+136. What is AWS ClientVPN?
+-	When developer work from home with public Internet but he want to connect to AWS VPC likely he work with secure company internet, AWS Client VPN help developer connect. 
+-	AWS Client VPN allow you to connect to EC2 instance over a private IP (just as if you were in the private VPC network)
+-	Client VPN to connect Client to VPC, but Site2Site VPN to connect local server to AWS VPC. 
+-	Client VPN use OpenVPN, but Site2Site VPN use IPsec.
+137. What is AWS Transit Gateway? 
+-	AWS Transit Gateway used to create peering connection between thousands of VPC and on-premises, hub and spoke (star) connection.
+-	Simple solution, 1 AWS Transit Gateway in the center, all AWS VPC, AWS Direct Connect Gateway, VPN connection are connected through Transit Gateway. 
+-	
+138. What is AWS Shared Responsibility Model? 
+-	AWS responsibility - Security of Cloud (Hardware, software, facilities, network), service S3, RDS, …
+-	Customer Responsibility - Security in Cloud. For EC2, user responsible for manage OS (update), firewall, network config, IAM, encrypt data
+-	Shared control: Patch management, config, awareness and training …
+139. What is Shared Responsibility for RDS?
+-	AWS manage EC2 instance, disable SSH Access.
+-	AWS Automate DB patching, OS patching, audit instance and disk, guarantee it functions. 
+-	You have to check the ports, IP, security group inbound rule. Create user, grant permission in DB.
+-	DB need Ram, SSD more than CPU. 
+-	Create a DB with or without public access. Config DB to only allow SSL connection
+-	Config DB to encrypt data. 
+140. What is Shared Responsibility for AWS S3?
+-	AWS guarantee you get unlimited encryption storage. Ensure separation of data between different customer. Ensure AWS Employee cannot access your data.
+-	You have to config bucket, bucket policy, IAM user and role, config encryption. 
+141. What is DDOS Attack? 
+-	DDOS Attack is Distributed Denial of Service attack. 
+-	Hacker launch multiple server, send many request to application server make it overwhelmed. Then normal user cannot access to server. 
+142. How to prevent DDOS in AWS?
+-	AWS Shield Standard: Protect for all customer with no additional cost.Protect from basic attack like SYN/UDP Floods, layer 3/4  attacks. 
+-	AWS Shield Advanced: 24/7 premium DDos Protection. Need 3000$/month/organization. Protect from sophisticated attack. 24/7 support from AWS DDoS response team. Protect against higher fees auto scale due to DDos. 
+-	AWS WAF: Filter request based on rule
+-	CloudFront and Route53: Availability protection using global edge network, AWS shield.  
+143. What is AWS WAF?
+-	WAF is Web Application Firewall. Used to protect your web app from common web exploits (layer 7 - HTTP).
+-	To use WAF, need define Web ACL (Web Access Control List), the rule of Firewall
+-	With Web ACL, WAF protect from common attack, SQL Injection, Cross Site Scripting (XSS), constraint max size of request body, block countries, rate based rule (count number of events/ request per second) for DDos Protection. 
+-	AWS WAF can deploy in Application Load Balancer, API Gateway, CloudFront.
+144. What is AWS Firewall Manager?
+-	AWS Firewall Manager used to manage all security rule in all account of organization. 
+-	Security rule contain: VPC Security Group, WAF rule, AWS Shield Advanced, AWS Network Firewall. 
+-	Rules are applied to new resource when they are created, for all account and future account in your organization. 
+
+145. What is Penetration Testing (Pentest) in AWS Cloud?
+-	Pentest is when you attack your cloud to test security.
+AWS customer are welcome to pentest, security assessment without approval for 6 services: 
+-	AWS EC2, AWS Elastic Beanstalk, AWS Lightsail.
+-	Elastic Load Balancer.
+-	AWS Lambda, AWS Lambda Edge functions.
+-	NAT Gateway, AWS API Gateway
+-	RDS, Aurora (Special MySQL)
+-	AWS CloudFront.
+-	List can increase over time. For other service, need contact AWS Security team for approval. 
+146. How many way to encrypt data in AWS?
+-	Encryption at rest
+-	Encryption in transit. Data transfer on network. 
+-	To encrypt data, need encryption key. Who don’t have encryption key, they also cannot decrypt data. 
+-	AWS KMS is Key Management Service = manage encryption key, encryption service. 
+-	These service auto encrypt data, cannot disabled encryption: CloudTrail Logs, S3 Glacier, Storage Gateway
+-	These service need config to encrypt data, default not encrypt: AWS EBS, S3 bucket, AWS Redshift, AWS RDS DB, AWS EFS
+147. What is the different between AWS KMS and AWS Cloud HSM?
+-	AWS KMS manage software for encryption but AWS HSM only provide encryption hardware, with HMS, you manage encryption key entirely.
+-	AWS HSM is Hardware Security Module. Client will use SSL Connection to manage Key but CloudHSM is hardware managed by AWS. Connection between Client and HSM is encrypted. 
+148. How many type of KMS Keys?
+-	Customer managed Key: Key is created, managed and used by customer. You can define key rotation policy
+-	AWS Managed Key: Key is created, managed and used by AWS. 
+-	AWS Owned Key: Key is created, managed by AWS but you cannot view this key.
+-	AWS CloudHSM Keys: Key is created, managed in your CloudHSM hardware device. AWS cannot view this key. AWS only manage hardware, you manage all software, key. Expensive, complex.
+149. What is AWS Artifact?
+-	AWS Artifact provide customer with on-demand access to AWS compliance documentation, security report and AWS agreements. 
+-	These document can be used to support internal audit or compliance. Ex: Customer ask your outsource company about security report.
+150. What is AWS GuardDuty?
+-	GuardDuty used to detect, discover threat to protect your AWS account.
+-	GuardDuty use Machine Learning, 3rd party data to abnormal detection
+-	User no need to install software, one click to enable (30 day trail)
+-	GuardDuty use Data from CloudTrail (Trace action of User), VPC Flow Log (Trace internet traffic), DNS Log (Log DNS Query, source, target, url, time, payload, response), optional log (EKS Audit Log, EBS, Lambda, S3 Data Events, RDS, …)
+-	GuardDuty can protect against CryptoCurrency attacks. 
+-	If GuardDuty find a threat, create event in Amazon EventBridge, trigger automation Lambda function or send SNS notification. 
+150. What is AWS EventBridge?
+-	AWS EventBridge is a serverless service that help you build event-driven architectures by connect AWS service, custom app and SaaS providers using event
+-	Ex: Something happened -> Create event -> EventBridge route event to right target (Lambda, SNS,... )
+151. What is AWS Inspector?
+-	AWS Inspector run automated security assessment.
+-	For EC2, AWS Inspector use AWS System Manager (SSM) agent, analyze against unintended network accessibility, analyze OS for known vulnerabilities (security problem)
+-	For container image push to AWS ECR: AWS Inspector analyze for security
+-	For Lambda Function: AWS Inspector analyze in code, package dependency when function are being deployed.
+-	AWS Inspector send problem to AWS Security Hub and AWS EventBridge. Use Risk Score to sort order by prioritization. 
+152. What is AWS Config?
+-	AWS Config help with auditing and recording compliance of your AWS resource. AWS Config save configuration for AWS Service in history to check compliance.
+-	Configuration data can be save in AWS S3, send alert to AWS SNS when update config.
+-	AWS Config is per-region service, not free.
+153. What is AWS Security Hub?
+-	Security Hub is central security tool to manage security across some AWS accounts and automate security check. 
+-	Has integrated dashboard show current security and compliance status.
+-	Auto alert from AWS service and AWS partner tools:AWS GuardDuty (check log), AWS Inspector (check code), AWS Config, Macie, IAM Access Analyzer, AWS System Manager, AWS Firewall Manager, …
+-	To use Security Hub, must enable AWS Config Service. 
+154. What is Amazon Detective?
+-	Sometime, security finding require deeper analysis to isolate the root cause and take action. 
+-	AWS Detective analyzes, investigate and quickly identifies the root cause of security issues (using ML and graphs)
+-	AWS Detective automatically collects and process event from VPC Flow Logs, CloudTrail, GuardDuty and create a unified view. 
+-	When find bug, Amazon Detective can quickly find where the security issue come from? Reduce time to reproduce bug, find root cause. 
+155. How many action can be performed only by root user?
+-	Change account settings (root user name, root user access key, account name, email)
+-	View tax invoice
+-	Close AWS account
+-	Restore IAM user permission.
+-	Change or cancel your AWS support plan (Call, chat, email to AWS professional 24/7)
+-	Register as seller in Reserved Instance Marketplace (Reserved instance for 3 year but after 1 year, don’t need. Sell in Marketplace)
+-	Config an AWS S3 bucket to enable MFA
+-	Edit or delete an AWS S3 bucket policy that include an invalid VPC ID or VPC endpoint ID.  
+-	Sign up for GovCloud. 
+155.1: How many support plan in AWS?
+-	AWS Basic support: Free, documentation and account support
+-	AWS Developer support: Support for early developer
+-	AWS Business support: Support 24/7, production workload, architectural guidance
+-	AWS Enterprise support: Highest level guidance, for big enterprise, company. Support Technical Account Manager (TAM)
+-	All belong to AWS Support service.
+156. What is AWS Certificate Manager (ACM) ?
+-	ACM provision, manage and deploy SSL / TLS Certificates
+-	Used to provide in-flight encryption for website over HTTPS.
+-	ACM load TSL Certificate to Load Balancer / CloudFront / API Gateway, certificate will offer HTTPS as an endpoint for our client. 
+-	AWS ACM is free, auto renew TLS Certificate. 
+157. What is AWS Abuse ?
+-	AWS Abuse used to report AWS resource used for abusive or illegal purposes
+-	Some prohibited behaviors:
+-	Spam (Receving spam email from AWS-owned IP address)
+-	Port scanning (send request to your port to discover unsecured port)
+-	DDos attacks (AWS owned IP address try to crash your server)
+-	Intrusion attemp (Another try login on your resource)
+-	Hosting objectionable or copyrighted content (distributing illegal or copyrighted content without consent)
+-	Distributing malware
+-	If meet these behaviors, contact AWS Abuse team at abuse@amazonaws.com
+158. What is AWS Macie ?
+-	AWS Macie is fully managed data security and data privacy service that use Machine Learning and pattern matching to discover and protect your sensitive data in AWS. 
+-	AWS Macie only identify and alert you about sensitive data, such as personally identifiable information (PII) in your S3 bucket.
+-	AWS Macie analyze S3 Bucket, send alert to Amazon EventBridge, send to SNS, AWS Lambda
+-	Use case: When internship send CSV file include PII data to public S3 bucket, send alert to you. 
+159. What is AWS Rekognition?
+-	AWS Rekognition used to detect, recognize object, people, text, scenes in image and video using ML
+-	Analysis face and search face to do user verification, people counting.
+-	Create database of “familiar faces” or compare against celebrities.
+-	Use case: labeling, content moderation (filter content), text detection, face detection and analysis (gender, age, emotions), face search and verification, pathing.
+160. What is AWS Transcribe?
+-	Auto convert speech to text.
+-	Auto remove Personally Identifiable Information (PII) using Redaction.
+-	Support detect language for multi language audio.
+160.1. What is AWS Polly?
+-	Convert text to lifelike speech
+161. What is AWS Translate? Language Translation. 
+162. What is AWS Lex + Connect?
+-	AWS Lex: Service for build chatbot by natural language understand and automatic speech recognition
+-	AWS Connect: Cloud based contact center that help business setup and manage customer service center (call center)
+
+
+163. What is AWS Comprehend?
+-	Use Machine Learning, NLP (Natural Language Processing) to understand content and relationship in text
+-	Fully managed and serverless service
+-	Classify language, extract keyword, people, place, events, understand text is positive or negative
+-	Classify text file by topic
+164. What is AWS SageMaker AI?
+-	Service for data scientist build ML model
+-	Sage Maker  help you label, build, train, tuning ML model
+165. What is AWS Kendra?
+-	Fully-managed document search service by AI, ML
+-	Learn from user interaction, feedback, called incremental learning
+-	Can update data, manually fine tune search result
+166. What is AWS Personalize?
+-	ML service to build app with real time personalized recommendations
+-	Implement quickly in days (don’t need build, train ML model), integrate into your web, apps.
+167. What is AWS Textract?
+-	Extract text, handwriting, data from any scanned document, image using AI, ML
+—----------------Section 18: Account Management, Billing and Support—-------------------
+168. What is AWS Organizations?
+-	Global service, create an organization help you manage multiple AWS account.
+-	Organization have: Master account, children account.
+	Cost Benefit:
+-	Consolidated 1 billing across all account, single payment method
+-	Discount when use a lot EC2, S3, … from multiple account
+-	Pooling of Reserved EC2 instance for optimal saving. If 1 account not use, another account can use. 
+-	Can create AWS account automatically by API
+-	Restrict account privileges using Service Control Policy (SCP)
+-	To remove 1 account from AWS Organization, account must be able to work independently, has valid payment method, contact info, no unpaid bill.
+169. What is Multi Account Strategies?
+-	Create account per department, per cost center, per dev/test/prod environment, based on regulatory restriction (SCP), for better resource isolation (VPC), to have separate service limit per account, isolated account for logging.
+-	You can select: Multi account or One account with Multi VPC. 
+-	Should use tagging standards for billing to check what service? What project wasting money?
+-	Should enable CloudTrail on all account, send log to central S3 bucket, central CloudWatch log.
+170. How to organize account into many Organization Units (OU) ?
+-	Group by Business unit
+-	Group by environment (Prod, Dev, Test)
+-	Group by project
+-	Can divide Root Organization Unit (OU) to Master Account, Dev OU, Prod OU.
+
+171. What is Service Control Policies (SCP)?
+-	SCP allow you to whitelist or blacklist IAM action, apply for Account for OU, cannot apply to Master account. 
+-	SCP is applied to all the User and Role of account, including Root
+-	Service-linked roles allow other AWS Service integrate with AWS Organization, cann’t be restricted by SCP. 
+-	SCP must have explicit allow, be define to allow, doesn’t allow anything by default.
+172. What is AWS Consolidated Billing for AWS Organization? It used to:
+-	 Combined the usage across all AWS accounts in AWS Organization to share the volume pricing, reserved instance and saving plan discount.
+-	 Get one bill for all AWS account in AWS Organization.
+-	 The management account can turn off Reserved Instance discount sharing for any account in AWS Organization, include itself.
+173. What is AWS Control Tower?
+-	 Help setup and manage a secure and compliant multi-account AWS environment.
+174. What is benefit of AWS Control Tower?
+-	 Automate setup your environment (create account, ...) in few clicks.
+-	 Automate setup AWS Organizations to organize accounts and implement SCP (Service Control Policies).
+-	 Automate ongoing policy management using guardrails.
+-	 Detect policy violations and remediate them.
+-	 Monitor compliance through an interactive dashboard.
+175. How many pricing model in AWS?
+-	 Pay as you go: Pay for what you use, remain agile, responsive, meet scale demands.
+-	 Save when you reserve: Reserve EC2 Instance, predictably manage budgets, comply with long-term requirements, minimize risks.
+-	 Pay less by using more: Volume based discounts. Compare to save when you reserve, more flexible, lower risk but more expensive.
+-	 Pay less as AWS grows: More people use AWS, volume scale, discount for user.
+176. What is Free Tier in AWS?
+-	Create AWS account, receive 200$ credit to account. Choose free plan (no charge, expire in 6 months after consume 200$, delete account) or paid plan (have to charge after 200$, keep account). 
+177. How many model to compute price of EC2?
+-	On demand instance model: Minimum billing time is 60s. Pay per second (Linux/Windows) or per hour (other OS)
+-	Reserved instance: Discount up to 75% compared to On-Demand. Get more discount if pay early (All upfront, partial upfront). Need commit 1 or 3 years. Partial upfront 3 year (discount 59%) is cheaper than all upfront 1 year (discount 40%)
+-	 Spot instance: Up to 90% discount compare to On-Demand instance. Can lose instance.
+-	 Dedicated host: Use isolated host
+-	 Saving plan: An alternative to save on sustained usage
+178. How many model to compute price for Lambda ? 
+-	Pay per call (request)
+-	Pay per duration
+179. How many model to compute price for ECS?
+-	EC2 Launch Type Model: Pay for EC2 instance underlying ECS, not pay for ECS
+180. How many model to compute price for Fargate?
+- Fargate is service to run container like ECS, but serverless/
+- Fargate Launch Type Model: Pay for vCPU, memory resource allocated to your app.
+181. How many model to compute price for S3?
+- S3 has storage class: S3 Standard, S3 Infrequent Access, S3 One-Zone IA, S3 Intelligent Tiering, S3 Glacier and S3 Glacier Deep Archive.
+- Pay for Data out of S3 region, number and size of object, S3 transfer acceleration. 
+- If use Lifecycle transitions (Ex: S3 Standard -> S3 One-Zone IA to save money), need pay.
+- With EFS (save shared system file), we need pay per use, has infrequent access class and lifecycle rules.
+- With EBS (Elastic Block Storage, faster, attach to 1 EC2 to save OS, DB like drive), pay for volume type (performance, size, pay for entire storage capacity, not pay what you use)
+- Pay for EBS Snapshot, Data Transfer out. 
+182. How to compute price for AWS RDS?
+- Pay per hour. Almost not use full memory, still pay.
+- Different price, base on: Engine (SQL, Postgre), Size, Memory Class.
+- Purchase type: On-demand, Reserved instance (1 or 3 year)
+- Free for backup storage
+183. How to compute price for AWS CloudFront?
+- Price is different between region
+- Aggregated for each edge location, applied to your bill
+- Pay for data transfer out 
+- Pay for number of HTTP/HTTPS request
+184. How to compute network code in AWS?
+- Traffic inbound is free
+- Traffic between 2 EC2 instance in same AZ using private IP is free. 
+- Traffic between 2 EC2 instance in same region, different AZ: If use public IP, go through Internet, cost 0.02$ / GB, If use private IP, connect within region, cost 0.01$ / GB
+- Traffic between 2 EC2 instance in different region: Cost 0.02$/GB.
+- Should use private IP, same AZ. 
+185. What is AWS Saving Plan?
+-	User commit a certain $ per hour for 1 or 3 year to receive discount
+-	EC2 Saving Plan, commit usage of individual instance families in 1 region to get up to 72% discount compared to On Demand type.
+-	Computing Saving Plan: Get 66% discount compared to On-Demand, but can select all region, all compute service (EC2, Lambda, Fargate), all region, all OS, all size, …
+-	Machine Learning Saving Plan: Sage Maker
+-	Setup Saving Plan from AWS Cost Explorer console. Has 2 type: Compute Saving Plan (for EC2, Lambda), Machine Learning Saving Plan (for Sage Maker)
+186. What is AWS STS (Security Token Service) ?
+-	AWS STS help you create temporary, limited privileges credential to access AWS resource.
+-	Create secret access key has expiration period.
+187. What is AWS Cognito?
+-	Identify for your web and mobile app user (potentially millions)
+-	AWS Cognito help authenticate user, sign up, sign in, login over social network like Google, Facebook, Apple
+-	Instead of create IAM user for user in app, AWS Cognito give user temporary credentials
+-	Sometime, FrontEnd not upload file to Backend Server, FrontEnd upload directly to AWS S3 to reduce traffic, latency. So, FE need Cognito create temporary credential, User pool. 
+188. What is AWS Directory Service?
+-	Microsoft Active Directory (AD) centralize security management, create account, assign permission. Usecase: Single Sign on into any machine in company.
+-	AWS Directory Service create Microsoft Active Directory (AD) in AWS, manage user, support MFA, create connect to local AD.
+-	AWS AD Connector is directory gateway (proxy) to redirect to local AD, support MFA. User are managed on local AD. 
+-	Simple AD is simple stand alone AD in AWS, cannot connect with on-premise AD.
+
+189. What is AWS IAM Identity Center?
+-	Used for Single Sign on
+-	Used for centrally manage access to multiple AWS accounts and business applications
+-	One login to IAM Identity Center, auto login for all AWS account in organization, business cloud app (Saleforce, Box, …) 
+190. What is Amazon Workspace?
+-	AWS Workspace is Desktop as a Service (DaaS), provide Windows or Linux desktop. 
+-	Auto manage of on-premise VDI (Virtual Desktop Infrastructure)
+-	Fast and quickly scalable to thousands of user
+-	Secured data with KMS, pay as you go.
+191. What is Amazon AppStream 2.0?
+-	App Stream is Desktop Application Streaming Service, when you want to stream an application to any computer without acquiring and provisioning infrastructure.
+-	For some heavy app like Adobe, after stream app, this app is accessible and delivered over web browser. So, can work with any device have web browser. 
+192. What is AWS IoT core?
+-	AWS IoT core is set of cloud services, allow you to easily connect IoT devices to AWS Cloud service (Lambda, S3, SageMaker, …)
+-	Serverless, secure and scalable to billions of devices and trillions of messages
+-	Build IoT app that gather, process, analyze and act on data.
+193. What is AWS AppSync?
+-	AppSync store and sync data across mobile and web apps in real time by GraphQL.
+-	Mobile has slow networks, instead of call many API to get enough data, GraphQL let client get exactly what data they need? No more, no less. Fewer API call. 
+-	AWS AppSync can integration with DynamoDB/Lambda
+-	AWS Amplify can leverage AWS AppSync. 
+194. What is AWS Amplify?
+-	AWS Amplify is a set of tools that help frontend developer build fullstack platform.
+-	Ex: Mobile Developer need API Login, DB, S3, API GraphQL, 
+195. What is AWS Device Farm?
+-	Device Farm is fully managed service that test your web and mobile app with many desktop browser, real mobile device, tablets
+-	Run test concurrently on multiple devices (speed up execution)
+-	Ability to configure device settings (GPS, language, WiFi, Bluetooth, …) 
+-	You can interact with device, Device Farm send you reports, screenshots
+196. What is AWS Backup?
+-	Fully managed service to centrally manage and automate backups across AWS services.
+-	User create backup plan, backup from AWS EC2, EBS, backed up data into AWS S3.
+-	On-demand and scheduled backup
+-	Config backup policies, lifecycle management, retention periods.
+-	Cross-region backup, cross-account backup (with AWS Organizations)
+-	Support PITR (Point-in-time Recovery)
+
+
+
+197. What is AWS Elastic Disaster Recovery (DRS)?
+-	Used to be named “CloudEndure Disaster Recovery” 
+-	AWS DRS allow you quickly, easily recover your physical, virtual and cloud-based servers into AWS.
+-	AWS RDS continuously copy your server, if something wrong, you can run recovery server in minutes.
+198. What is AWS Pinpoint?
+-	Pinpoint is marketing communication service, used to send email, SMS, voice to customer / end user.
+-	Ability to segment and personalize message with right content to customer. 
+199. A company need storage solution where data is accessed less frequently but need rapid access when require. Which S3 storage class is most cost-effective? S3 Standard IA , not use S3 Glacier, S3 Glacier only for backup data, not support rapid data retrieval
+200. When a company need migrate data and application from on-premises data center to AWS Cloud. Which option can be used to help this migration? AWS Partner Network (APN), leverage AWS Professional Service to accelerate infrastructure migration. 
+201. What AWS Service can reserved to optimize cost? To reserved capacity, service need to select capacity, pay for it when you not use. It is DB (AWS DynamoDB, AWS RDS, AWS EC2), not AWS S3 (pay as you go, scale auto, don’t pay if not use)
+202. What is AWS APN (AWS Partner Network) ?
+-	AWS APN is list company officially recognized by AWS to provide professional service around AWS cloud
+-	AWS APN help customer design, migrate, build, optimize, operate solution in AWS
+-	APN contain: Consulting partner, technology partner.
+-	APN Consulting partner is partner company has AWS-certified engineer, help customer plan, migrate, implement, manage AWS cloud. Sell AWS certified engineer.
+-	APN Technology partner is partner company sell product run on or integrate with AWS. They sell license, subscription, usage-based. 
+203. What is characteristic of AWS ?
+-	Agility (nhanh nhen): Quickly develop, launch app with global infrastructure of AWS
+-	Elasticity (đàn hồi): Automatic scale up, down resource when server overload.
+-	Scalability (mở rộng): Scale infrastructure seamlessly as workload increase. Server is not interrupted, crash when scale.
+-	Reliability (tin cậy): Launch app in multiple Region, AZ. Recover quickly from failures
+204. How many type of KMS key?
+-	Customer Managed Key (CMK): Key is created, managed by you.
+-	AWS Managed Key: Key is created, managed by AWS
+-	AWS Owned Key: Key is create, managed by AWS but used only internally in AWS Service, you cannot read, manage this key. No cost, management responsibility for you
+205. What is AWS CAF (Cloud Adoption Framework)?
+-	AWS CAF is not a service has people or AI support, it only a ebook save cloud transformation experience, case study of other company
+-	AWS CAF help you build governance model, Strategy & Organization.
+-	Created by AWS Professional by taking advantage of AWS Best practice and lessons learned from 1000s of customers.
+-	AWS CAF identifies specific organizational capabilities that make successful cloud transformation
+-	AWS CAF groups its capabilities in 6 perspectives: Business, People, Governance, Platform, Security and Operations.
+206. How many perspective of AWS CAF?
+-	Business Perspective: Helps ensure that your cloud investments accelerate your digital transformation ambitions and business outcomes.
+-	People Perspective: Serves as a bridge between technology and business, accelerating the cloud journey to help organization more rapidly evolve to a culture of continous growth, learning, and where change become business-as-normal, with focus on culture, organizational structure, leadership and workforce.
+-	Governance Perspective: Helps you orchestrate your cloud while maximizing organizational benefit and minimizing transformation related risks.
+-	Platform perspective: Help you build an enterprise-grade, scalable, hybrid cloud platform, modernize existing workloads, implement new cloud-native solution
+-	Security perspective: Help you achieve the confidentiality, integrity, and availability of you data and cloud workloads
+-	Operations perspective: Help ensure that you cloud service are delivered at a level that meets the needs of your business
+
+
+207. What is the capabilities of CAF Perspective?
+-	Business: Strategy management, Porfolio management, Innovation management, Product management, Strategic Partnership, Data monetization, Business insight, Data Science
+-	People: Culture evolution, transformational leadership, cloud fluency, workforce transformation, change acceleration, organization design, organizational alignment
+-	Governance: Program and project management, benefit management, risk management, cloud financial management, application portfolio management, data governance, data curation.
+-	Platform: Platform architecture, data architecture, platform engineer, data engineer, provisioning and orchestration, modern application development, Continous integration and continous delivery (CICD)
+-	Security: Security governance, security assurance, identity and access management, threat detection, vulnerability management, infrastructure protection, data protection, application security, incident response
+-	Operations: Observability, event management (AIOps), Incident and Problem Management, Change and Release management, Performance and capacity management, configuration management, patch management, availability and continuity management, application management.
+208. What AWS Support Plan provide access to only core check from the AWS Trusted Advisor Best Practice check?
+-	AWS Support Plan has 4 selection: AWS Basic Support, AWS Developer Support, AWS Business support, AWS Enterprise support. 
+-	Only 2 lowest level support only core check, other plan provide access to full set of Trusted Advisor. They are: AWS Basic Support, AWS Developer Support.
+209. What is AWS Professional Service?
+-	AWS Professional Service provide AWS employee have experience in AWS, help you build architect, migrate from local to cloud, …
+-	AWS Professional help you build architect but AWS Support plan help you fix problem in AWS
+-	AWS Professional use internal AWS employee, more expensive but AWS APN (AWS Partner Network) use employee from other company, cheaper.
+210.How many migration strategies to migrate from local server to cloud?
+- Rehost (Lift and Shift): Move app to AWS with minimal change. Ex: Run MySQL DB on EC2 instance instead of local
+- Replatform (Lift, Tinker and Shift): Make small optimization. Ex: Move from local MySQL DB to Amazon RDS
+- Repurchase (Drop and shop): Replace existing server with a SaaS product. Ex: Move from CRM DB to Saleforce
+- Refactor (Re-architect): Redesign the app to take full advantage of cloud. Ex: Move from local MySQL DB to AWS Aurora
+- Retire: Terminate app that no longer need.
+- Retain: Keep some workload on local server.
+- Relocate: Move entire workload (VM, DB) to AwS without change them using service like VMware Cloud on AWS.
+211. How many MFA Device Option in AWS?
+-	Virtual MFA device: Install Google Authenticator in phone
+-	(Universal 2nd Factor) U2F Security Key: Physical device, don’t need many key for many user. Plug in USB port or scan NFC.
+-	Hardware Key Fob MFA Device
+212. What data you can use to run bootstrap script when launch EC2 instance?
+-	Bootstrap script is script run when launch EC2 instance, used to setup, config application when launch EC2 instance. 
+-	Bootstrap script use EC2 instance user data to run. 
+213. What AWS service offers Lifecycle configuration for cost-optimal storage?
+-	AWS S3 can config life cycle, define when object transition to another storage class. From S3 Standard to S3 Standard-IA after 30 days , to S3 Glacier after 1 year
+214. What common security misconfiguration AWS Trusted Advisor can alert you?
+-	Allow public access to AWS S3
+-	Don’t turn on user activity log in AWS CloudTrail
