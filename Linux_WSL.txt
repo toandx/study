@@ -6,10 +6,33 @@ When sudo apt install, get package info, download install
 4. Install Java 8: sudo apt install openjdk-8-jdk -y
 java -version
 echo $JAVA_HOME
-export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+export JAVA_HOME=/home/toandx/setup/jdk-17.0.21.1+2
 export PATH=$JAVA_HOME/bin:$PATH
 ls /usr/lib/jvm/
 5. Check all path variable: echo $PATH
 nohup java -jar myapp.jar > app.log 2>&1 &
 6. Download file
-wget https://aka.ms/download-jdk/microsoft-jdk-17.0.21.0.2-linux-x64.tar.gz
+wget https://aka.ms/download-jdk/microsoft-jdk-17.0.21.1-1-linux-x64.tar.gz
+cp /mnt/c/Users/63200658/Downloads/microsoft-jdk-17.0.21.1-linux-x64.tar.gz /home/toandx/setup
+tar -xzf microsoft-jdk-17.0.21.1-linux-x64.tar.gz
+7. Create jar file: mvn clean package
+8. Run app
+nohup java -jar server1.jar > app1.log 2>&1 &
+[1] 627
+nohup java -jar server2.jar > app2.log 2>&1 &
+[2] 682
+9. Read log: tail -f app1.log
+10. Task manager: top
+sudo apt install htop
+htop
+11. List all process: ps -ef 
+ps = Process status
+-ef = All process, full info
+12. List all process contain java: ps -ef | grep java
+13. Terminate Java app: kill 627
+627 is PID, when ps -ef
+14. List cron job: crontab -l
+15. Check cron service status: systemctl status cron
+16. Edit cron tab: crontab -e
+Crontab can do whatever prompt can do
+17. Cron to write file: */5 * * * * echo "$(date) - Cron is running" >> /mnt/c/cron-test.log 2>&1
