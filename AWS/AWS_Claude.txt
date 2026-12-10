@@ -1,0 +1,975 @@
+===============================================================================
+  TỔNG HỢP DỊCH VỤ AWS THEO CHỦ ĐỀ - AWS CERTIFIED CLOUD PRACTITIONER (CLF-C02)
+===============================================================================
+Ghi chú:
+- Dịch vụ thuộc nhiều chủ đề sẽ xuất hiện ở tất cả các mục liên quan,
+  có đánh dấu [Xem thêm: ...].
+- Mỗi dịch vụ gồm: mô tả ngắn + các tính năng phụ / tình huống hay gặp trong đề.
+- Mẹo thi: đề CLF-C02 thường hỏi "tình huống X thì dùng dịch vụ/tính năng nào".
+
+MỤC LỤC
+  1.  COMPUTE (Điện toán)
+  2.  CONTAINER & SERVERLESS
+  3.  STORAGE (Lưu trữ)
+  4.  DATABASE (Cơ sở dữ liệu)
+  5.  NETWORK & CONTENT DELIVERY (Mạng)
+  6.  SECURITY, IDENTITY & COMPLIANCE (Bảo mật)
+  7.  LOG, MONITORING & AUDIT (Giám sát, nhật ký)
+  8.  AI / MACHINE LEARNING
+  9.  ANALYTICS (Phân tích dữ liệu)
+  10. APPLICATION INTEGRATION (Tích hợp ứng dụng)
+  11. MANAGEMENT & GOVERNANCE (Quản lý, quản trị)
+  12. COST / BILLING (Chi phí, thanh toán)
+  13. MIGRATION & TRANSFER (Di chuyển dữ liệu)
+  14. BACKUP & DISASTER RECOVERY (Sao lưu, khôi phục)
+  15. DEVELOPER TOOLS & FRONT-END
+  16. END USER COMPUTING, BUSINESS APPS, IoT
+  17. HYBRID CLOUD (Kết hợp on-premises)
+  18. SUPPORT & HẠ TẦNG TOÀN CẦU
+  19. BẢNG "TÌNH HUỐNG -> DỊCH VỤ" ÔN NHANH
+
+
+===============================================================================
+1. COMPUTE (ĐIỆN TOÁN)
+===============================================================================
+
+1.1 Amazon EC2 - Máy chủ ảo trên cloud
+    Kiểu mua (rất hay thi):
+    - On-Demand      : trả theo giây/giờ, không cam kết. Dùng cho tải ngắn hạn,
+                       không dự đoán được, dev/test.
+    - Reserved Instances (RI): cam kết 1 hoặc 3 năm, giảm tới ~72%.
+                       Standard RI (giảm nhiều nhất), Convertible RI (đổi được loại).
+    - Savings Plans  : cam kết mức chi $/giờ trong 1-3 năm, linh hoạt hơn RI
+                       (Compute Savings Plans áp dụng cả Fargate, Lambda).
+    - Spot Instances : dùng dung lượng dư, giảm tới ~90%, có thể bị thu hồi
+                       (báo trước 2 phút). Dùng cho tác vụ chịu gián đoạn: batch,
+                       xử lý dữ liệu, CI.
+    - Dedicated Hosts: thuê nguyên máy chủ vật lý; dùng khi cần mang license
+                       theo socket/core (BYOL) hoặc yêu cầu tuân thủ.
+    - Dedicated Instances: instance chạy trên phần cứng riêng của 1 khách hàng.
+    - Capacity Reservations: giữ trước dung lượng tại 1 AZ.
+    Họ instance:
+    - General Purpose (M, T) : cân bằng CPU/RAM, web server.
+    - Compute Optimized (C)  : CPU mạnh, xử lý batch, gaming, HPC.
+    - Memory Optimized (R, X): RAM lớn, CSDL in-memory.
+    - Accelerated Computing (P, G, Inf, Trn): GPU/chip ML, đồ họa.
+    - Storage Optimized (I, D): I/O đĩa cao, data warehouse.
+    Tính năng phụ:
+    - AMI: mẫu ảnh máy chủ để tạo instance hàng loạt.
+    - Security Group: tường lửa cấp instance (stateful).
+    - Key Pair: đăng nhập SSH.
+    - Instance Store: ổ đĩa tạm gắn sẵn, mất dữ liệu khi stop.
+    - User Data: script chạy lúc khởi động.
+    - Placement Group: Cluster (độ trễ mạng thấp), Spread (giảm rủi ro lỗi),
+      Partition.
+
+1.2 Elastic Load Balancing (ELB) - Phân phối tải
+    - Application Load Balancer (ALB): tầng 7 (HTTP/HTTPS), định tuyến theo
+      path/host. Dùng cho web, microservice.
+    - Network Load Balancer (NLB): tầng 4 (TCP/UDP), hiệu năng cực cao,
+      độ trễ thấp, IP tĩnh.
+    - Gateway Load Balancer (GWLB): đưa traffic qua thiết bị bảo mật bên thứ 3.
+    - Health check: tự loại bỏ instance lỗi -> tăng tính sẵn sàng.
+
+1.3 AWS Auto Scaling / EC2 Auto Scaling - Tự co giãn
+    - Tự thêm/bớt instance theo tải -> đảm bảo "elasticity" (co giãn).
+    - Scaling Policy: Target tracking (giữ CPU ~50%), Step, Scheduled
+      (theo lịch), Predictive (dự đoán bằng ML).
+    - Thay thế instance lỗi tự động (self-healing).
+    [Xem thêm: 11. Management]
+
+1.4 AWS Elastic Beanstalk - PaaS
+    - Chỉ cần upload code (Java, .NET, Node.js, Python, PHP, Go, Docker...),
+      AWS tự lo EC2, ELB, Auto Scaling, giám sát.
+    - Vẫn có quyền truy cập/tùy chỉnh tài nguyên bên dưới.
+    - Tình huống: developer muốn triển khai web nhanh, không quản lý hạ tầng.
+
+1.5 Amazon Lightsail
+    - VPS đơn giản, giá cố định/tháng, có sẵn WordPress, LAMP...
+    - Tình huống: người mới, website nhỏ, ít kinh nghiệm cloud.
+
+1.6 AWS Batch
+    - Chạy hàng nghìn tác vụ batch, tự chọn loại và số lượng compute
+      (có thể dùng Spot để giảm chi phí).
+
+1.7 AWS Lambda (Serverless)  [Xem thêm: 2. Serverless]
+    - Chạy code theo sự kiện, tối đa 15 phút/lần, trả tiền theo số request
+      và thời gian chạy (ms).
+
+1.8 AWS Outposts  [Xem thêm: 17. Hybrid]
+    - Rack phần cứng AWS đặt tại data center khách hàng.
+
+1.9 Các lựa chọn compute biên (Edge)  [Xem thêm: 18. Hạ tầng toàn cầu]
+    - AWS Local Zones : đưa compute gần thành phố lớn, độ trễ 1 chữ số ms.
+    - AWS Wavelength  : compute trong mạng 5G của nhà mạng.
+
+
+===============================================================================
+2. CONTAINER & SERVERLESS
+===============================================================================
+
+2.1 Amazon ECS (Elastic Container Service)
+    - Điều phối container Docker của AWS.
+    - 2 kiểu chạy: EC2 launch type (tự quản lý EC2) hoặc Fargate (serverless).
+
+2.2 Amazon EKS (Elastic Kubernetes Service)
+    - Kubernetes được quản lý. Tình huống: đã dùng Kubernetes on-premises,
+      muốn chuyển lên AWS mà giữ nguyên công cụ.
+
+2.3 Amazon ECR (Elastic Container Registry)
+    - Kho lưu Docker image riêng tư, có quét lỗ hổng image.
+
+2.4 AWS Fargate
+    - Chạy container không cần quản lý server, dùng cùng ECS hoặc EKS.
+
+2.5 AWS Lambda
+    - Serverless function, tự scale, không trả tiền khi không chạy.
+    - Trigger từ: S3 (upload file), API Gateway, DynamoDB Streams, SQS,
+      EventBridge (lịch chạy định kỳ)...
+    - Giới hạn 15 phút -> tác vụ dài hơn dùng ECS/Fargate/Batch.
+
+2.6 Các dịch vụ serverless khác (cần nhận biết)
+    - S3, DynamoDB, API Gateway, SQS, SNS, Step Functions, EventBridge,
+      Athena, Glue, Aurora Serverless, Cognito.
+
+
+===============================================================================
+3. STORAGE (LƯU TRỮ)
+===============================================================================
+
+3.1 Amazon S3 - Lưu trữ đối tượng (object storage)
+    Đặc điểm: dung lượng gần như không giới hạn, object tối đa 5 TB,
+    độ bền 99.999999999% (11 số 9), lưu trong bucket theo Region.
+
+    Các lớp lưu trữ (Storage Classes) - rất hay thi:
+    - S3 Standard              : truy cập thường xuyên, độ trễ thấp.
+    - S3 Intelligent-Tiering   : tự chuyển lớp khi không biết tần suất truy cập.
+    - S3 Standard-IA           : truy cập ít nhưng cần lấy ngay khi cần.
+    - S3 One Zone-IA           : như IA nhưng chỉ 1 AZ, rẻ hơn, dữ liệu có thể
+                                 tạo lại được.
+    - S3 Express One Zone      : hiệu năng cao nhất, độ trễ mili giây 1 chữ số,
+                                 1 AZ, cho ML/phân tích cần tốc độ.
+    - S3 Glacier Instant Retrieval : lưu trữ archive nhưng lấy ra trong ms.
+    - S3 Glacier Flexible Retrieval: lấy ra vài phút đến vài giờ.
+    - S3 Glacier Deep Archive  : rẻ nhất, lấy ra trong ~12-48 giờ (lưu 7-10 năm,
+                                 tuân thủ).
+
+    Tính năng TĂNG TỐC ĐỘ:
+    - S3 Transfer Acceleration : upload/download nhanh hơn từ người dùng ở XA
+                                 Region, đi qua edge location CloudFront.
+    - Multipart Upload         : chia file lớn thành nhiều phần upload song song;
+                                 khuyến nghị file >100 MB, bắt buộc >5 GB.
+    - Byte-Range Fetch         : tải song song nhiều đoạn của 1 file.
+    - CloudFront + S3          : cache nội dung tĩnh gần người dùng toàn cầu.
+    - S3 Express One Zone      : khi cần độ trễ cực thấp.
+
+    Tính năng QUẢN LÝ & CHI PHÍ:
+    - Lifecycle Policy         : tự chuyển object sang lớp rẻ hơn/xóa sau N ngày.
+    - S3 Storage Lens / Storage Class Analysis: phân tích mức sử dụng.
+    - Requester Pays           : người tải trả phí truyền dữ liệu.
+
+    Tính năng BẢO VỆ DỮ LIỆU:
+    - Versioning               : giữ nhiều phiên bản, khôi phục khi xóa nhầm.
+    - Replication: CRR (khác Region - DR, tuân thủ), SRR (cùng Region).
+    - Object Lock / Glacier Vault Lock: WORM, không cho xóa/sửa (tuân thủ).
+    - MFA Delete               : cần MFA khi xóa version.
+    - Mã hóa: SSE-S3, SSE-KMS, SSE-C, mã hóa phía client.
+    - Bucket Policy, ACL, Block Public Access, Presigned URL (link tạm thời).
+    - Static Website Hosting   : host web tĩnh trực tiếp từ S3.
+    - S3 Event Notifications   : kích hoạt Lambda/SQS/SNS khi có file mới.
+    [Xem thêm: 6. Security]
+
+3.2 Amazon S3 Glacier
+    - Lưu trữ archive dài hạn, chi phí thấp (xem các lớp Glacier ở 3.1).
+    - Kiểu lấy dữ liệu (Flexible Retrieval): Expedited (1-5 phút),
+      Standard (3-5 giờ), Bulk (5-12 giờ, rẻ nhất).
+
+3.3 Amazon EBS (Elastic Block Store) - Ổ đĩa block cho EC2
+    - Gắn vào 1 EC2 cùng AZ (Multi-Attach hạn chế với io1/io2).
+    - Loại ổ:
+      * gp3/gp2 (SSD đa dụng): mặc định, boot volume.
+      * io2/io1 (SSD Provisioned IOPS): CSDL cần IOPS cao, ổn định.
+      * st1 (HDD throughput): big data, log, đọc tuần tự.
+      * sc1 (HDD cold): dữ liệu ít truy cập, rẻ nhất.
+    - Snapshot: sao lưu lên S3, copy sang Region khác.
+    - Mã hóa bằng KMS.
+
+3.4 Instance Store
+    - Ổ đĩa vật lý gắn sẵn trên host EC2, rất nhanh nhưng mất dữ liệu khi
+      stop/terminate -> dùng cho cache, dữ liệu tạm.
+
+3.5 Amazon EFS (Elastic File System)
+    - File system NFS dùng chung cho nhiều EC2 (Linux), nhiều AZ, tự co giãn.
+    - Lớp: Standard, Infrequent Access (IA), Archive; One Zone để tiết kiệm.
+
+3.6 Amazon FSx - File system được quản lý
+    - FSx for Windows File Server : SMB, Active Directory, ứng dụng Windows.
+    - FSx for Lustre              : HPC, ML, hiệu năng cực cao, tích hợp S3.
+    - FSx for NetApp ONTAP        : khách hàng đang dùng NetApp.
+    - FSx for OpenZFS             : khách hàng đang dùng ZFS.
+
+3.7 AWS Storage Gateway  [Xem thêm: 17. Hybrid]
+    - Kết nối on-premises với lưu trữ AWS.
+    - S3 File Gateway   : truy cập S3 qua NFS/SMB.
+    - FSx File Gateway  : truy cập FSx for Windows với cache local.
+    - Volume Gateway    : ổ iSCSI, backup lên S3 dạng EBS snapshot.
+    - Tape Gateway      : thay thế băng từ vật lý bằng băng ảo trên S3/Glacier.
+
+3.8 AWS Backup  [Xem thêm: 14. Backup & DR]
+3.9 AWS Elastic Disaster Recovery  [Xem thêm: 14. Backup & DR]
+3.10 AWS Snow Family  [Xem thêm: 13. Migration]
+
+
+===============================================================================
+4. DATABASE (CƠ SỞ DỮ LIỆU)
+===============================================================================
+
+4.1 Amazon RDS - CSDL quan hệ được quản lý
+    - Engine: MySQL, PostgreSQL, MariaDB, Oracle, SQL Server, Db2.
+    - AWS lo: vá lỗi, backup, phần cứng. Khách hàng lo: schema, query, dữ liệu.
+    Tính năng phụ:
+    - Multi-AZ            : bản sao đồng bộ ở AZ khác, tự failover
+                            -> TĂNG TÍNH SẴN SÀNG (HA), không tăng tốc đọc.
+    - Read Replicas       : bản sao bất đồng bộ chỉ đọc (cùng/khác Region)
+                            -> TĂNG TỐC ĐỌC, giảm tải DB chính.
+    - Automated Backup    : point-in-time recovery; Manual Snapshot.
+    - RDS Proxy           : gom connection, hữu ích với Lambda.
+    - Mã hóa at-rest (KMS) và in-transit (SSL).
+
+4.2 Amazon Aurora
+    - Tương thích MySQL/PostgreSQL, nhanh hơn MySQL ~5 lần, PostgreSQL ~3 lần.
+    - Lưu 6 bản sao trên 3 AZ, tự mở rộng storage.
+    - Aurora Serverless   : tự scale theo tải, cho tải không đều.
+    - Aurora Global Database: nhân bản đa Region, đọc độ trễ thấp toàn cầu, DR.
+    - Tối đa 15 Aurora Replicas.
+
+4.3 Amazon DynamoDB - NoSQL key-value
+    - Serverless, độ trễ mili giây 1 chữ số ở mọi quy mô.
+    Tính năng phụ:
+    - DAX (DynamoDB Accelerator): cache in-memory, giảm độ trễ đọc xuống
+      MICRO giây -> tình huống "tăng tốc đọc DynamoDB".
+    - Global Tables       : nhân bản đa Region, active-active.
+    - On-Demand / Provisioned capacity.
+    - DynamoDB Streams    : bắt sự kiện thay đổi dữ liệu, trigger Lambda.
+    - Point-in-time recovery, TTL (tự xóa item hết hạn).
+
+4.4 Amazon ElastiCache - Cache in-memory
+    - Redis OSS / Valkey / Memcached.
+    - Đặt trước RDS để giảm tải và tăng tốc đọc; lưu session.
+
+4.5 Amazon DocumentDB
+    - CSDL document tương thích MongoDB (dữ liệu JSON).
+
+4.6 Amazon Neptune
+    - CSDL đồ thị: mạng xã hội, gợi ý sản phẩm, phát hiện gian lận.
+
+4.7 Amazon Redshift  [Xem thêm: 9. Analytics]
+    - Data warehouse (OLAP), dữ liệu dạng cột, phân tích petabyte.
+    - Redshift Spectrum: truy vấn dữ liệu trên S3 mà không cần nạp vào.
+    - Redshift Serverless.
+
+4.8 Các CSDL khác nên nhận biết (có thể xuất hiện trong đáp án)
+    - Amazon Keyspaces (Cassandra), Amazon Timestream (time-series),
+      Amazon QLDB (sổ cái bất biến - đã ngừng hỗ trợ từ 2025),
+      Amazon MemoryDB (Redis bền vững).
+
+    So sánh nhanh:
+    - OLTP quan hệ       -> RDS / Aurora
+    - OLAP / phân tích   -> Redshift
+    - NoSQL key-value    -> DynamoDB
+    - Cache              -> ElastiCache / DAX
+    - Document (MongoDB) -> DocumentDB
+    - Graph              -> Neptune
+
+4.9 Database Migration  [Xem thêm: 13. Migration]
+    - AWS DMS, AWS SCT.
+
+
+===============================================================================
+5. NETWORK & CONTENT DELIVERY (MẠNG)
+===============================================================================
+
+5.1 Amazon VPC - Mạng riêng ảo
+    - Subnet: Public (có route ra Internet Gateway) / Private.
+    - Internet Gateway (IGW): cho VPC ra/vào Internet.
+    - NAT Gateway: cho subnet private đi ra Internet (một chiều).
+    - Route Table: định tuyến.
+    - Security Group: tường lửa cấp instance, STATEFUL, chỉ có rule ALLOW.
+    - Network ACL (NACL): tường lửa cấp subnet, STATELESS, có ALLOW và DENY.
+    - VPC Peering: nối 2 VPC (không bắc cầu/transitive).
+    - VPC Endpoint: truy cập dịch vụ AWS không qua Internet
+      * Gateway Endpoint: S3, DynamoDB (miễn phí).
+      * Interface Endpoint: dựa trên PrivateLink.
+    - VPC Flow Logs: ghi log traffic IP.  [Xem thêm: 7. Log]
+    [Xem thêm: 6. Security]
+
+5.2 Amazon Route 53 - DNS
+    - Đăng ký tên miền, DNS, health check.
+    - Routing policy:
+      * Simple           : 1 tài nguyên.
+      * Weighted         : chia % traffic (A/B testing).
+      * Latency-based    : chuyển tới Region có độ trễ thấp nhất.
+      * Failover         : chuyển sang site dự phòng khi site chính lỗi (DR).
+      * Geolocation      : theo vị trí người dùng (luật, ngôn ngữ).
+      * Geoproximity, Multivalue answer, IP-based.
+
+5.3 Amazon CloudFront - CDN
+    - Cache nội dung tại hàng trăm edge location -> giảm độ trễ toàn cầu.
+    - Origin: S3, EC2, ALB, máy chủ bên ngoài.
+    - Tích hợp AWS Shield Standard, WAF; hỗ trợ HTTPS (ACM).
+    - Lambda@Edge / CloudFront Functions: chạy code tại edge.
+    - Origin Access Control (OAC): chỉ cho CloudFront đọc bucket S3.
+
+5.4 AWS Global Accelerator
+    - Cung cấp 2 IP anycast tĩnh, đưa traffic vào mạng backbone AWS gần nhất.
+    - Khác CloudFront: KHÔNG cache, dùng cho TCP/UDP (game, VoIP, IoT),
+      failover nhanh giữa các Region.
+
+5.5 AWS Direct Connect
+    - Đường truyền vật lý riêng từ data center tới AWS.
+    - Băng thông ổn định, độ trễ thấp, không qua Internet. Thời gian thiết lập
+      lâu (tuần/tháng).  [Xem thêm: 17. Hybrid]
+
+5.6 AWS VPN
+    - AWS Site-to-Site VPN: kết nối mã hóa IPsec giữa văn phòng/data center và
+      VPC qua Internet. Nhanh thiết lập, rẻ. Có thể làm dự phòng cho
+      Direct Connect.
+    - AWS Client VPN: VPN cho từng nhân viên (laptop) truy cập AWS.
+    - Virtual Private Gateway / Customer Gateway: 2 đầu của kết nối VPN.
+
+5.7 AWS Transit Gateway
+    - Hub trung tâm nối hàng nghìn VPC và mạng on-premises (mô hình
+      hub-and-spoke), thay cho mạng lưới peering phức tạp.
+
+5.8 AWS PrivateLink
+    - Truy cập dịch vụ (AWS hoặc của bên thứ 3) qua IP riêng trong VPC,
+      không đi qua Internet.
+
+5.9 Amazon API Gateway
+    - Tạo, quản lý API REST/HTTP/WebSocket; kết hợp Lambda -> backend
+      serverless. Có throttling, cache, xác thực.
+    [Xem thêm: 10. Integration]
+
+5.10 Elastic Load Balancing  [Xem thêm: 1.2]
+
+
+===============================================================================
+6. SECURITY, IDENTITY & COMPLIANCE (BẢO MẬT)
+===============================================================================
+
+6.0 Shared Responsibility Model (Mô hình trách nhiệm chung) - CHẮC CHẮN THI
+    - AWS: bảo mật CỦA cloud (phần cứng, data center, mạng vật lý,
+      hypervisor, dịch vụ được quản lý).
+    - Khách hàng: bảo mật TRONG cloud (dữ liệu, IAM, OS của EC2, vá lỗi app,
+      Security Group, mã hóa).
+    - Càng managed (Lambda, S3, DynamoDB) thì khách hàng càng ít trách nhiệm.
+
+6.1 AWS IAM - Quản lý định danh và quyền truy cập
+    - User, Group, Role, Policy (JSON).
+    - Root user: chỉ dùng cho tác vụ đặc biệt; bật MFA, không tạo access key.
+    - Nguyên tắc least privilege (quyền tối thiểu).
+    - Role: cấp quyền tạm thời cho dịch vụ AWS (vd EC2 truy cập S3) hoặc
+      tài khoản khác -> không nhúng access key vào code.
+    - MFA, Password Policy, Access Key (CLI/SDK).
+    - IAM Access Analyzer: tìm tài nguyên bị chia sẻ ra ngoài.
+    - IAM Credential Report: báo cáo trạng thái credential của mọi user.
+
+6.2 AWS IAM Identity Center (trước là AWS SSO)
+    - Đăng nhập một lần cho nhiều tài khoản AWS và ứng dụng SaaS.
+
+6.3 Amazon Cognito
+    - Đăng ký/đăng nhập cho NGƯỜI DÙNG CUỐI của app web/mobile
+      (User Pools), đăng nhập Google/Facebook, cấp quyền AWS tạm (Identity Pools).
+
+6.4 AWS Directory Service
+    - Microsoft Active Directory được quản lý; AD Connector nối AD on-premises.
+
+6.5 AWS Organizations  [Xem thêm: 11, 12]
+    - SCP (Service Control Policy): giới hạn quyền tối đa cho các tài khoản.
+
+6.6 AWS KMS - Quản lý khóa mã hóa
+    - Tạo/quản lý khóa, tích hợp S3, EBS, RDS...; mọi lần dùng khóa được
+      ghi vào CloudTrail. Hạ tầng dùng chung (multi-tenant).
+
+6.7 AWS CloudHSM
+    - HSM phần cứng chuyên dụng (single-tenant), khách hàng toàn quyền quản
+      lý khóa -> yêu cầu tuân thủ cao (FIPS 140-3 level 3).
+
+6.8 AWS Certificate Manager (ACM)
+    - Cấp chứng chỉ SSL/TLS công khai miễn phí, tự gia hạn; dùng với ELB,
+      CloudFront, API Gateway.
+
+6.9 AWS Secrets Manager
+    - Lưu mật khẩu DB, API key; TỰ ĐỘNG XOAY VÒNG (rotation).
+    - So với Systems Manager Parameter Store: Parameter Store lưu cấu hình,
+      rẻ/miễn phí, không tự xoay vòng.
+
+6.10 AWS Shield - Chống DDoS
+    - Shield Standard: miễn phí, tự bật, chống tấn công tầng 3/4.
+    - Shield Advanced: trả phí, bảo vệ nâng cao, đội DDoS Response 24/7,
+      bảo vệ chi phí phát sinh do DDoS.
+
+6.11 AWS WAF - Tường lửa ứng dụng web (tầng 7)
+    - Chặn SQL injection, XSS, chặn IP/quốc gia, rate limit.
+    - Gắn vào CloudFront, ALB, API Gateway, AppSync.
+
+6.12 AWS Firewall Manager
+    - Quản lý tập trung WAF, Shield Advanced, Security Group, Network Firewall
+      trên nhiều tài khoản trong Organizations.
+
+6.13 Amazon GuardDuty - Phát hiện mối đe dọa
+    - Dùng ML phân tích CloudTrail, VPC Flow Logs, DNS logs... để phát hiện
+      hành vi bất thường (đào coin, truy cập lạ). Bật 1 click, không cần agent.
+
+6.14 Amazon Inspector - Quét lỗ hổng
+    - Tự động quét lỗ hổng phần mềm (CVE) và phơi nhiễm mạng của EC2,
+      image ECR, Lambda.
+
+6.15 Amazon Macie
+    - Dùng ML tìm dữ liệu nhạy cảm (PII, số thẻ) trong S3.
+
+6.16 Amazon Detective
+    - Điều tra nguyên nhân gốc sự cố bảo mật (sau khi GuardDuty cảnh báo).
+
+6.17 AWS Security Hub
+    - Tổng hợp cảnh báo bảo mật từ GuardDuty, Inspector, Macie..., kiểm tra
+      theo tiêu chuẩn (CIS, AWS Foundational Best Practices).
+
+6.18 AWS Artifact
+    - Tải báo cáo tuân thủ của AWS (SOC, PCI DSS, ISO) và ký thỏa thuận
+      (BAA cho HIPAA). Tình huống: "kiểm toán viên cần báo cáo tuân thủ của AWS".
+
+6.19 AWS Audit Manager
+    - Tự động thu thập bằng chứng để chứng minh tuân thủ của CHÍNH khách hàng.
+
+6.20 AWS Resource Access Manager (RAM)
+    - Chia sẻ tài nguyên (subnet, Transit Gateway...) giữa các tài khoản.
+
+6.21 AWS CloudTrail  [Xem thêm: 7. Log]
+    - Ghi lại mọi API call: AI làm GÌ, KHI NÀO, TỪ ĐÂU -> điều tra, kiểm toán.
+
+6.22 AWS Config  [Xem thêm: 7. Log, 11. Management]
+    - Theo dõi thay đổi cấu hình, kiểm tra tuân thủ (vd: bucket S3 bị public).
+
+6.23 AWS Trusted Advisor  [Xem thêm: 11. Management]
+    - Có hạng mục kiểm tra bảo mật (MFA root, Security Group mở rộng...).
+
+6.24 Security Group / NACL / VPC  [Xem thêm: 5.1]
+6.25 Mã hóa S3, Object Lock, MFA Delete  [Xem thêm: 3.1]
+
+
+===============================================================================
+7. LOG, MONITORING & AUDIT (GIÁM SÁT, NHẬT KÝ)
+===============================================================================
+
+7.1 Amazon CloudWatch - Giám sát hiệu năng
+    - Metrics: CPU, network, số request... (bộ nhớ RAM của EC2 cần CloudWatch
+      Agent).
+    - Alarms: cảnh báo khi vượt ngưỡng -> gửi SNS, kích hoạt Auto Scaling.
+    - CloudWatch Logs: thu thập log ứng dụng/hệ thống; Logs Insights để truy vấn.
+    - Dashboards: bảng theo dõi trực quan.
+    - Billing Alarm: cảnh báo chi phí.  [Xem thêm: 12. Cost]
+    - Câu hỏi phân biệt: CloudWatch = "tài nguyên đang chạy THẾ NÀO".
+
+7.2 AWS CloudTrail - Nhật ký API (Audit)  [Xem thêm: 6. Security]
+    - Ghi lại hoạt động trong tài khoản (console, CLI, SDK).
+    - Event history 90 ngày miễn phí; Trail lưu lâu dài vào S3.
+    - CloudTrail Insights: phát hiện hoạt động API bất thường.
+    - Câu hỏi phân biệt: CloudTrail = "AI đã làm GÌ".
+
+7.3 AWS Config - Lịch sử cấu hình  [Xem thêm: 6. Security]
+    - Ghi lại cấu hình tài nguyên theo thời gian, Config Rules đánh giá
+      tuân thủ, có thể tự khắc phục (remediation).
+    - Câu hỏi phân biệt: Config = "tài nguyên đã THAY ĐỔI cấu hình ra sao".
+
+7.4 AWS X-Ray - Truy vết ứng dụng
+    - Theo dõi request đi qua nhiều microservice, tìm điểm nghẽn, lỗi.
+
+7.5 VPC Flow Logs
+    - Ghi lại thông tin traffic IP ra/vào network interface trong VPC.
+
+7.6 AWS Health Dashboard
+    - Service health: tình trạng chung của dịch vụ AWS.
+    - Your account health: sự kiện ảnh hưởng riêng tài nguyên của bạn
+      (bảo trì, sự cố).
+
+7.7 Amazon GuardDuty  [Xem thêm: 6.13] - phân tích log để phát hiện đe dọa.
+7.8 AWS Security Hub  [Xem thêm: 6.17]
+7.9 Amazon OpenSearch Service  [Xem thêm: 9. Analytics] - phân tích log.
+7.10 S3 Access Logs, ELB Access Logs - ghi log truy cập.
+
+
+===============================================================================
+8. AI / MACHINE LEARNING
+===============================================================================
+
+8.1 Amazon SageMaker AI
+    - Nền tảng đầy đủ để xây dựng, huấn luyện, triển khai mô hình ML.
+    - Tình huống: data scientist tự xây mô hình riêng.
+
+8.2 Amazon Q
+    - Trợ lý AI tạo sinh: Amazon Q Business (hỏi đáp dữ liệu doanh nghiệp),
+      Amazon Q Developer (hỗ trợ viết code, trước là CodeWhisperer).
+
+8.3 Amazon Bedrock (nên biết, thường có trong đáp án)
+    - Dùng các foundation model (Claude, Llama, Titan...) qua API để xây
+      ứng dụng AI tạo sinh.
+
+8.4 Amazon Rekognition - Thị giác máy tính
+    - Nhận diện khuôn mặt, đối tượng, chữ trong ảnh/video, kiểm duyệt nội dung.
+
+8.5 Amazon Textract
+    - Trích xuất chữ, bảng, biểu mẫu từ tài liệu scan (OCR nâng cao).
+
+8.6 Amazon Comprehend - NLP
+    - Phân tích cảm xúc, thực thể, ngôn ngữ, chủ đề trong văn bản.
+    - Comprehend Medical: văn bản y tế.
+
+8.7 Amazon Transcribe
+    - Giọng nói -> văn bản (phụ đề, ghi chép cuộc gọi).
+
+8.8 Amazon Polly
+    - Văn bản -> giọng nói.
+
+8.9 Amazon Translate
+    - Dịch máy giữa các ngôn ngữ.
+
+8.10 Amazon Lex
+    - Xây chatbot (giọng nói và văn bản), công nghệ của Alexa.
+
+8.11 Amazon Kendra
+    - Tìm kiếm thông minh bằng ngôn ngữ tự nhiên trong tài liệu nội bộ.
+
+8.12 Amazon Personalize, Amazon Forecast, Amazon Fraud Detector
+     (nên nhận biết): gợi ý cá nhân hóa, dự báo chuỗi thời gian,
+     phát hiện gian lận.
+
+8.13 AI trong bảo mật: GuardDuty, Macie (dùng ML)  [Xem thêm: 6]
+
+
+===============================================================================
+9. ANALYTICS (PHÂN TÍCH DỮ LIỆU)
+===============================================================================
+
+9.1 Amazon Athena
+    - Truy vấn SQL trực tiếp dữ liệu trên S3, serverless, trả theo dữ liệu quét.
+    - Giảm chi phí: dùng định dạng cột (Parquet), nén, phân vùng.
+
+9.2 Amazon Redshift  [Xem thêm: 4. Database]
+    - Data warehouse, phân tích dữ liệu lớn có cấu trúc, báo cáo BI.
+
+9.3 Amazon EMR
+    - Cụm Hadoop/Spark được quản lý để xử lý big data.
+
+9.4 AWS Glue
+    - ETL serverless (trích xuất, biến đổi, nạp dữ liệu).
+    - Glue Data Catalog: kho metadata, dùng chung với Athena, Redshift Spectrum.
+    - Glue Crawler: tự quét dữ liệu để tạo schema.
+
+9.5 Amazon Kinesis - Dữ liệu streaming thời gian thực
+    - Kinesis Data Streams: thu thập stream, xử lý tùy chỉnh.
+    - Amazon Data Firehose (trước là Kinesis Data Firehose): nạp stream vào
+      S3, Redshift, OpenSearch, gần như không cần quản lý.
+    - Kinesis Video Streams: stream video.
+    - Managed Service for Apache Flink: phân tích stream.
+
+9.6 Amazon QuickSight
+    - BI, dashboard tương tác, có tính năng hỏi đáp bằng ngôn ngữ tự nhiên.
+
+9.7 Amazon OpenSearch Service
+    - Tìm kiếm full-text, phân tích log, dashboard (OpenSearch Dashboards).
+
+9.8 Amazon MSK (Managed Streaming for Apache Kafka) - nên nhận biết.
+9.9 AWS Lake Formation - xây data lake trên S3 nhanh (nên nhận biết).
+
+
+===============================================================================
+10. APPLICATION INTEGRATION (TÍCH HỢP ỨNG DỤNG)
+===============================================================================
+
+10.1 Amazon SQS - Hàng đợi thông điệp
+    - Tách rời (decouple) các thành phần -> kiến trúc loosely coupled.
+    - Standard Queue: throughput gần như không giới hạn, có thể trùng/lệch thứ tự.
+    - FIFO Queue: đúng thứ tự, xử lý đúng 1 lần.
+    - Mô hình PULL (consumer chủ động lấy).
+
+10.2 Amazon SNS - Thông báo pub/sub
+    - 1 message gửi tới nhiều subscriber (email, SMS, push, SQS, Lambda, HTTP).
+    - Mô hình PUSH. Fan-out: SNS -> nhiều SQS.
+
+10.3 Amazon EventBridge
+    - Event bus serverless, định tuyến sự kiện từ dịch vụ AWS, SaaS, app riêng.
+    - EventBridge Scheduler: chạy tác vụ theo lịch (thay cron).
+
+10.4 AWS Step Functions
+    - Điều phối nhiều Lambda/dịch vụ thành workflow có trạng thái, có retry,
+      rẽ nhánh.
+
+10.5 Amazon MQ - Message broker ActiveMQ/RabbitMQ (khi chuyển app cũ lên).
+10.6 Amazon API Gateway  [Xem thêm: 5.9]
+10.7 AWS AppSync  [Xem thêm: 15] - API GraphQL.
+
+
+===============================================================================
+11. MANAGEMENT & GOVERNANCE (QUẢN LÝ, QUẢN TRỊ)
+===============================================================================
+
+11.1 Cách truy cập AWS
+    - AWS Management Console: giao diện web.
+    - AWS CLI: dòng lệnh.
+    - AWS SDK: thư viện lập trình (Python, Java, JS...).
+    - AWS CloudShell: terminal trên trình duyệt, đã có sẵn CLI.
+
+11.2 AWS CloudFormation - Infrastructure as Code
+    - Template JSON/YAML tạo tài nguyên lặp lại, nhất quán, nhiều Region.
+    - Stack, StackSets (triển khai nhiều tài khoản/Region).
+    - AWS CDK: viết hạ tầng bằng ngôn ngữ lập trình (sinh ra CloudFormation).
+
+11.3 AWS Organizations  [Xem thêm: 6.5, 12]
+    - Quản lý nhiều tài khoản, nhóm theo OU.
+    - Consolidated Billing: gộp hóa đơn, cộng dồn mức sử dụng để hưởng giá
+      bậc thang, chia sẻ giảm giá RI/Savings Plans.
+    - SCP: giới hạn quyền.
+
+11.4 AWS Control Tower
+    - Tự động thiết lập môi trường nhiều tài khoản theo best practice
+      (landing zone) với guardrails.
+
+11.5 AWS Systems Manager
+    - Session Manager: truy cập EC2 không cần SSH/mở port 22.
+    - Patch Manager: tự vá lỗi OS.
+    - Run Command: chạy lệnh trên nhiều máy.
+    - Parameter Store: lưu cấu hình, chuỗi bí mật.
+    - Inventory, Automation, quản lý cả máy on-premises (hybrid).
+
+11.6 AWS Trusted Advisor
+    - Kiểm tra và đưa khuyến nghị theo 5 nhóm: Cost Optimization,
+      Performance, Security, Fault Tolerance, Service Limits (và Operational
+      Excellence).
+    - Basic/Developer Support: chỉ một số check cơ bản; Business trở lên: đầy đủ.
+
+11.7 AWS Config  [Xem thêm: 7.3]
+11.8 AWS CloudTrail, Amazon CloudWatch  [Xem thêm: 7]
+11.9 AWS Health Dashboard  [Xem thêm: 7.6]
+
+11.10 AWS Compute Optimizer
+    - Dùng ML đề xuất kích thước tối ưu cho EC2, EBS, Lambda, ECS (right-sizing).
+    [Xem thêm: 12. Cost]
+
+11.11 AWS Auto Scaling  [Xem thêm: 1.3]
+
+11.12 AWS Service Catalog
+    - Danh mục sản phẩm IT (template) đã phê duyệt; người dùng tự triển khai
+      trong khuôn khổ cho phép.
+
+11.13 Service Quotas
+    - Xem, quản lý và yêu cầu tăng giới hạn dịch vụ.
+
+11.14 AWS License Manager
+    - Quản lý license phần mềm (Microsoft, Oracle), tránh vượt số lượng.
+
+11.15 AWS Well-Architected Tool
+    - Đánh giá workload theo 6 trụ cột Well-Architected Framework:
+      1) Operational Excellence  2) Security  3) Reliability
+      4) Performance Efficiency  5) Cost Optimization  6) Sustainability
+
+11.16 AWS Launch Wizard, AWS Resource Groups & Tag Editor (gắn tag để
+      quản lý và phân bổ chi phí).
+
+
+===============================================================================
+12. COST / BILLING (CHI PHÍ, THANH TOÁN)
+===============================================================================
+
+12.1 AWS Pricing Calculator
+    - ƯỚC TÍNH chi phí TRƯỚC khi triển khai.
+
+12.2 AWS Cost Explorer
+    - Trực quan hóa chi phí ĐÃ phát sinh theo dịch vụ/tag, DỰ BÁO chi phí
+      tới 12 tháng, đề xuất mua RI/Savings Plans.
+
+12.3 AWS Budgets
+    - Đặt ngân sách chi phí, mức sử dụng, RI/Savings Plans; cảnh báo qua
+      email/SNS khi vượt hoặc DỰ ĐOÁN vượt. Budget Actions: tự áp policy.
+
+12.4 AWS Cost and Usage Report (CUR) / Data Exports
+    - Báo cáo chi tiết nhất (theo giờ, theo tài nguyên), xuất ra S3, phân tích
+      bằng Athena/QuickSight.
+
+12.5 Cost Allocation Tags
+    - Gắn tag (vd Project, Department) để phân bổ chi phí theo bộ phận.
+
+12.6 AWS Billing Dashboard / Billing Conductor / Free Tier
+    - Free Tier: Always Free (Lambda 1 triệu request/tháng...), 12 tháng miễn phí
+      (với tài khoản cũ), Trials. Lưu ý: từ 7/2025 tài khoản mới chuyển sang mô
+      hình credit (Free plan / Paid plan) - kiểm tra trang Free Tier hiện hành.
+
+12.7 AWS Organizations - Consolidated Billing  [Xem thêm: 11.3]
+
+12.8 AWS Marketplace
+    - Mua phần mềm bên thứ 3, chi phí gộp chung vào hóa đơn AWS.
+
+12.9 Tối ưu chi phí - liên kết dịch vụ:
+    - Mô hình mua EC2 (Spot, RI, Savings Plans)  [Xem thêm: 1.1]
+    - S3 Lifecycle, Intelligent-Tiering            [Xem thêm: 3.1]
+    - AWS Compute Optimizer                        [Xem thêm: 11.10]
+    - AWS Trusted Advisor (Cost Optimization)      [Xem thêm: 11.6]
+    - CloudWatch Billing Alarm                     [Xem thêm: 7.1]
+
+12.10 Nguyên tắc tính giá:
+    - Trả theo mức dùng (pay-as-you-go), tiết kiệm khi cam kết, dùng nhiều
+      giá rẻ hơn (tiered).
+    - Truyền dữ liệu VÀO AWS miễn phí; RA Internet và giữa Region tính phí.
+
+
+===============================================================================
+13. MIGRATION & TRANSFER (DI CHUYỂN DỮ LIỆU)
+===============================================================================
+
+13.1 Chiến lược 7R (thi chắc có)
+    - Rehost (lift-and-shift), Replatform (lift-tinker-and-shift),
+      Refactor/Re-architect, Repurchase (chuyển sang SaaS), Retire (bỏ),
+      Retain (giữ lại), Relocate (vd chuyển VMware lên VMware Cloud on AWS).
+
+13.2 AWS Migration Hub
+    - Theo dõi tập trung tiến độ di chuyển.
+
+13.3 AWS Application Discovery Service
+    - Thu thập thông tin máy chủ, mức sử dụng, phụ thuộc on-premises.
+
+13.4 Migration Evaluator
+    - Ước tính chi phí và lập business case trước khi di chuyển.
+
+13.5 AWS Application Migration Service (MGN)
+    - Rehost máy chủ lên AWS, sao chép liên tục, thời gian chuyển đổi ngắn.
+
+13.6 AWS DMS - Database Migration Service
+    - Di chuyển CSDL, nguồn vẫn hoạt động trong lúc chuyển.
+    - Homogeneous (Oracle -> Oracle) hoặc Heterogeneous (Oracle -> Aurora,
+      kết hợp SCT).
+
+13.7 AWS SCT - Schema Conversion Tool
+    - Chuyển schema giữa các engine CSDL khác nhau.
+
+13.8 AWS Snow Family - Truyền dữ liệu offline bằng thiết bị vật lý
+    - Snowball Edge Storage Optimized: chuyển dữ liệu dung lượng lớn (TB-PB).
+    - Snowball Edge Compute Optimized: xử lý tại biên (edge computing) ở nơi
+      không có mạng ổn định.
+    - Snowcone và Snowmobile đã ngừng; nhưng có thể vẫn xuất hiện trong tài liệu
+      ôn thi cũ.
+    - Tình huống: dữ liệu quá lớn, mạng chậm -> chuyển qua mạng mất nhiều tuần.
+
+13.9 AWS DataSync
+    - Chuyển dữ liệu online tự động, nhanh giữa on-premises (NFS/SMB) và
+      S3/EFS/FSx.
+
+13.10 AWS Transfer Family
+    - Dịch vụ SFTP/FTPS/FTP được quản lý, lưu vào S3/EFS.
+
+13.11 S3 Transfer Acceleration  [Xem thêm: 3.1]
+13.12 AWS Storage Gateway  [Xem thêm: 3.7]
+13.13 AWS Direct Connect  [Xem thêm: 5.5]
+
+
+===============================================================================
+14. BACKUP & DISASTER RECOVERY (SAO LƯU, KHÔI PHỤC)
+===============================================================================
+
+14.1 AWS Backup
+    - Sao lưu tập trung, theo lịch (backup plan) cho EC2, EBS, RDS, DynamoDB,
+      EFS, FSx, S3...; sao lưu chéo Region/tài khoản.
+
+14.2 AWS Elastic Disaster Recovery (DRS)
+    - Sao chép liên tục máy chủ (on-premises hoặc cloud) sang AWS, khôi phục
+      trong vài phút, RPO tính bằng giây.
+
+14.3 Chiến lược DR (từ rẻ/chậm -> đắt/nhanh)
+    - Backup & Restore -> Pilot Light -> Warm Standby -> Multi-site Active-Active.
+    - RPO: lượng dữ liệu chấp nhận mất. RTO: thời gian chấp nhận gián đoạn.
+
+14.4 Các tính năng hỗ trợ DR khác:
+    - EBS Snapshot (copy chéo Region)               [Xem thêm: 3.3]
+    - S3 Versioning, Cross-Region Replication       [Xem thêm: 3.1]
+    - RDS Multi-AZ, Automated Backup                [Xem thêm: 4.1]
+    - Aurora Global Database, DynamoDB Global Tables [Xem thêm: 4.2, 4.3]
+    - Route 53 Failover routing                     [Xem thêm: 5.2]
+
+
+===============================================================================
+15. DEVELOPER TOOLS & FRONT-END
+===============================================================================
+
+15.1 AWS CodeBuild - Biên dịch, chạy test (CI), trả tiền theo phút build.
+15.2 AWS CodePipeline - Tự động hóa toàn bộ quy trình CI/CD.
+15.3 AWS CodeDeploy - Tự động triển khai lên EC2, on-premises, Lambda, ECS.
+15.4 AWS CodeArtifact - Kho package (npm, Maven, pip).
+15.5 AWS X-Ray - Truy vết, gỡ lỗi  [Xem thêm: 7.4]
+15.6 AWS CLI / SDK / CloudShell  [Xem thêm: 11.1]
+15.7 AWS CloudFormation / CDK  [Xem thêm: 11.2]
+15.8 Amazon Q Developer - Trợ lý viết code AI  [Xem thêm: 8.2]
+     (AWS CodeCommit đã ngừng nhận khách hàng mới từ 2024.)
+
+15.9 AWS Amplify
+    - Xây dựng, host ứng dụng web/mobile full-stack nhanh (frontend + backend
+      + xác thực).
+
+15.10 AWS AppSync
+    - API GraphQL được quản lý, đồng bộ dữ liệu thời gian thực/offline.
+
+15.11 AWS Device Farm - Kiểm thử app trên thiết bị thật (nên nhận biết).
+
+
+===============================================================================
+16. END USER COMPUTING, BUSINESS APPS, IoT
+===============================================================================
+
+16.1 Amazon WorkSpaces
+    - Máy tính để bàn ảo (VDI/DaaS); nhân viên làm việc từ xa.
+
+16.2 Amazon AppStream 2.0
+    - Stream 1 ỨNG DỤNG desktop tới trình duyệt (không phải cả desktop).
+
+16.3 Amazon WorkSpaces Secure Browser (trước là WorkSpaces Web)
+    - Trình duyệt an toàn để truy cập web/SaaS nội bộ, dữ liệu không lưu ở
+      máy người dùng.
+
+16.4 Amazon Connect
+    - Contact center trên cloud (tổng đài, IVR, chat).
+
+16.5 Amazon SES (Simple Email Service)
+    - Gửi email số lượng lớn (marketing, thông báo giao dịch).
+    - So với SNS: SES chuyên email, có template, tùy biến nội dung.
+
+16.6 AWS IoT Core
+    - Kết nối hàng tỷ thiết bị IoT, giao thức MQTT, định tuyến dữ liệu tới
+      dịch vụ AWS.
+    - AWS IoT Greengrass: chạy xử lý ngay trên thiết bị biên (nên nhận biết).
+
+
+===============================================================================
+17. HYBRID CLOUD (KẾT HỢP ON-PREMISES)
+===============================================================================
+
+17.1 AWS Outposts - Hạ tầng AWS tại data center của khách hàng, độ trễ thấp,
+     dữ liệu phải ở tại chỗ.  [Xem thêm: 1.8]
+17.2 AWS Storage Gateway - Lưu trữ hybrid.  [Xem thêm: 3.7]
+17.3 AWS Direct Connect, Site-to-Site VPN - Kết nối mạng.  [Xem thêm: 5.5, 5.6]
+17.4 AWS Systems Manager - Quản lý cả máy on-premises.  [Xem thêm: 11.5]
+17.5 AWS Directory Service (AD Connector)  [Xem thêm: 6.4]
+17.6 Amazon ECS Anywhere / EKS Anywhere - Chạy container on-premises.
+17.7 AWS Snowball Edge - Compute tại biên không có mạng.  [Xem thêm: 13.8]
+
+
+===============================================================================
+18. SUPPORT & HẠ TẦNG TOÀN CẦU
+===============================================================================
+
+18.1 Hạ tầng toàn cầu
+    - Region: khu vực địa lý, gồm nhiều AZ. Chọn Region theo: tuân thủ/luật
+      dữ liệu, độ trễ tới người dùng, dịch vụ có sẵn, giá.
+    - Availability Zone (AZ): 1 hoặc nhiều data center độc lập trong Region;
+      triển khai Multi-AZ để có tính sẵn sàng cao.
+    - Edge Location / Regional Edge Cache: dùng cho CloudFront, Route 53,
+      Global Accelerator.
+    - Local Zones, Wavelength Zones, Outposts.
+
+18.2 AWS Support - Các gói hỗ trợ
+    - Basic      : miễn phí; tài liệu, forum, Health Dashboard, Trusted Advisor
+                   cơ bản. Hỗ trợ billing/account.
+    - Developer  : hỗ trợ kỹ thuật qua email giờ hành chính; phù hợp thử nghiệm.
+    - Business   : 24/7 qua điện thoại/chat/email; Trusted Advisor đầy đủ;
+                   sự cố production down < 1 giờ.
+    - Enterprise On-Ramp: có nhóm TAM dùng chung; sự cố nghiêm trọng < 30 phút.
+    - Enterprise : TAM chuyên trách, Concierge Support (billing), sự cố
+                   business-critical < 15 phút.
+    (Lưu ý: AWS có thể điều chỉnh tên/cơ cấu gói hỗ trợ; đề CLF-C02 dùng
+     5 gói trên.)
+
+18.3 Các nguồn hỗ trợ khác
+    - AWS re:Post: cộng đồng hỏi đáp.
+    - AWS Knowledge Center, AWS Documentation, AWS Prescriptive Guidance.
+    - AWS Partner Network (APN), AWS Professional Services, AWS IQ.
+    - AWS Trust & Safety team: báo cáo lạm dụng (spam, tấn công từ tài nguyên AWS).
+    - AWS Abuse: báo cáo qua form AWS Abuse.
+
+18.4 AWS Cloud Adoption Framework (AWS CAF) - 6 góc nhìn:
+    - Business, People, Governance (nghiệp vụ)
+    - Platform, Security, Operations (kỹ thuật)
+
+
+===============================================================================
+19. BẢNG "TÌNH HUỐNG -> DỊCH VỤ" ÔN NHANH
+===============================================================================
+
+TỐC ĐỘ / HIỆU NĂNG
+- Upload S3 nhanh hơn từ nơi xa Region        -> S3 Transfer Acceleration
+- Upload file rất lớn lên S3                  -> Multipart Upload
+- Nội dung tĩnh nhanh cho người dùng toàn cầu -> CloudFront
+- App TCP/UDP toàn cầu cần IP tĩnh, failover   -> Global Accelerator
+- Tăng tốc đọc RDS                            -> Read Replicas / ElastiCache
+- Tăng tốc đọc DynamoDB (micro giây)          -> DAX
+- Độ trễ mili giây cho người dùng ở 1 thành phố -> Local Zones
+- Ứng dụng 5G độ trễ cực thấp                 -> Wavelength
+- Kết nối on-prem băng thông ổn định, riêng    -> Direct Connect
+
+TÍNH SẴN SÀNG / DR
+- CSDL tự failover                            -> RDS Multi-AZ
+- Chuyển traffic sang site dự phòng           -> Route 53 Failover
+- Sao lưu tập trung nhiều dịch vụ             -> AWS Backup
+- Khôi phục máy chủ nhanh sau thảm họa        -> Elastic Disaster Recovery
+
+BẢO MẬT
+- Ai đã xóa EC2 / gọi API?                    -> CloudTrail
+- Bucket S3 có bị public / cấu hình sai?      -> AWS Config (và Trusted Advisor)
+- Phát hiện hành vi bất thường, mối đe dọa     -> GuardDuty
+- Quét lỗ hổng EC2 / container                -> Inspector
+- Tìm PII trong S3                            -> Macie
+- Chống DDoS                                  -> Shield (Standard/Advanced)
+- Chặn SQL injection, XSS                     -> WAF
+- Báo cáo tuân thủ của AWS                    -> Artifact
+- Xoay vòng mật khẩu DB tự động               -> Secrets Manager
+- Đăng nhập cho người dùng app mobile          -> Cognito
+- SSO nhiều tài khoản AWS                     -> IAM Identity Center
+- Truy cập EC2 không mở port SSH              -> Systems Manager Session Manager
+
+GIÁM SÁT
+- CPU EC2 cao -> cảnh báo                     -> CloudWatch Alarm
+- Gỡ lỗi microservice                         -> X-Ray
+- Sự cố AWS ảnh hưởng tài nguyên của tôi       -> AWS Health Dashboard
+
+CHI PHÍ
+- Ước tính trước khi triển khai               -> Pricing Calculator
+- Xem/dự báo chi phí đã dùng                  -> Cost Explorer
+- Cảnh báo khi sắp vượt ngân sách              -> AWS Budgets
+- Báo cáo chi tiết nhất                       -> Cost and Usage Report
+- Gộp hóa đơn nhiều tài khoản                 -> Organizations (Consolidated Billing)
+- Tác vụ chịu gián đoạn, rẻ nhất              -> EC2 Spot
+- Tải ổn định chạy 1-3 năm                    -> Reserved Instances / Savings Plans
+- License theo core/socket                    -> Dedicated Hosts
+- Đề xuất right-sizing                        -> Compute Optimizer
+
+DI CHUYỂN
+- Hàng trăm TB, mạng chậm                     -> Snowball Edge
+- Chuyển CSDL, giữ nguồn hoạt động            -> DMS (+ SCT nếu khác engine)
+- Lift-and-shift máy chủ                      -> Application Migration Service
+- Đồng bộ file on-prem -> S3/EFS online        -> DataSync
+
+KHÁC
+- Triển khai web không quản lý hạ tầng         -> Elastic Beanstalk
+- Chạy code khi có file upload lên S3          -> Lambda
+- Tách rời thành phần ứng dụng                -> SQS
+- Gửi thông báo cho nhiều người nhận          -> SNS
+- Hạ tầng dưới dạng code                      -> CloudFormation
+- Truy vấn SQL trên S3 không cần server       -> Athena
+- Data warehouse                              -> Redshift
+- Chatbot                                     -> Lex
+- Giọng nói -> chữ / chữ -> giọng nói           -> Transcribe / Polly
+- Trích xuất chữ từ hóa đơn scan              -> Textract
+- Desktop ảo cho nhân viên                    -> WorkSpaces
+
+-------------------------------------------------------------------------------
+Nguồn tham khảo: AWS Certified Cloud Practitioner (CLF-C02) Exam Guide và danh
+sách In-Scope AWS Services (docs.aws.amazon.com). Các con số (giảm giá %, thời
+gian, giới hạn) là giá trị tham khảo phổ biến khi ôn thi; nên đối chiếu với tài
+liệu AWS hiện hành.
+===============================================================================
