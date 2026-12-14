@@ -73,8 +73,11 @@ MỤC LỤC
 
 1.3 AWS Auto Scaling / EC2 Auto Scaling - Tự co giãn
     - Tự thêm/bớt instance theo tải -> đảm bảo "elasticity" (co giãn).
-    - Scaling Policy: Target tracking (giữ CPU ~50%), Step, Scheduled
-      (theo lịch), Predictive (dự đoán bằng ML).
+    - Cơ chế Scaling: 
+      + Predictive (dự đoán ML), scale trước khi quá tải
+      + Target tracking (scale đảm bảo giữ CPU ~50%)
+      + Step (Scale khi CPU trên 70%)
+      + Scheduled (Scale theo lịch)
     - Thay thế instance lỗi tự động (self-healing).
     [Xem thêm: 11. Management]
 
@@ -755,6 +758,7 @@ MỤC LỤC
     - Snowball Edge Storage Optimized: chuyển dữ liệu dung lượng lớn (TB-PB).
     - Snowball Edge Compute Optimized: xử lý tại biên (edge computing) ở nơi
       không có mạng ổn định.
+    - Use AWS OpsHub like graphical UI interface to manage Snowball
     - Snowcone và Snowmobile đã ngừng; nhưng có thể vẫn xuất hiện trong tài liệu
       ôn thi cũ.
     - Tình huống: dữ liệu quá lớn, mạng chậm -> chuyển qua mạng mất nhiều tuần.

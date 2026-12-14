@@ -1,0 +1,50 @@
+1. Which correct regard health monitoring and report in AWS Elastic Beanstalk?
+- Beanstalk does not publish any metrics to CloudWatch
+- Health monitoring can determine Auto Scaling group.
+2. Which correct about AWS Support plan?
+- A designated Technical Account Manager is available only for AWS Enterprise Support plan
+- Both Basic and AWS Developer Support plans have access to the core Trusted Advisor checks only
+3. What service is global?
+Incorrect: Snowball
+Correct: Workspace
+4. Student submit data to AWS. What most cost-effective approach for recovering from disasters and it can tolerate data loss of a few hour?
+Incorrect: Warm standby strategy, Pilot light strategy
+Correct: Backup and restore strategy
+5. Bốn chiến lược Disaster Recovery của AWS:
+- Backup and Restore: Rẻ nhất, backup trong vài giờ, chỉ lưu backup (S3, snapshot EBS), khi có sự cố mới dựng lại hạ tầng, restore dữ liệu
+- Pilot Light: Giá trung bình, vài chục phút, luôn chạy sẵn phần core, chỉ việc bật
+- Warm standby: Giá trung bình cao, 1 phút, có bản thu nhỏ của hệ thống, chỉ việc scale.
+- Multi-site Active-Active: Cao nhất, backup 0s, nhiều region cùng chạy, sập cái nào redirect sang region khác.
+6. As part of flexible pricing model, AWS offer 2 type Saving Plan. What are Save Plan from AWS?
+Correct: Compute Saving Plan, EC2 instance Savings Plans
+Incorrect: Compute Savings Plans, Storage Saving Plans.
+Nghe hợp lý nhưng AWS ko có Storage Saving Plan, Compute Saving Plan cam kết chi tiêu cho EC2, Fargate, Lambda để giảm giá. EC2 Saving Plan cam kết chi tiêu, chỉ áp dụng 1 EC2 instance family, 1 region duy nhất. 
+7. What event are logged by AWS CloudTrail?
+- Correct: Management events. Lưu ai tạo, sửa, xóa tài nguyên? Mặc định bật. 
+- Incorrect: Data event (chi tiết thao tác trên dữ liệu) and Insight event (phân tích hành vi). Mặc định tắt, có thể bật.
+8. What feature are covered in AWS Basic Support plan?
+- Service health checks
+- 1 on 1 responses to account and billing questions. 
+9. What true about AWS Shared Responsibility Model ?
+Correct: 
+- AWS train employee, customer train employee.
+- AWS is responsible for patching and fixing flaws within the infrastructure, but customers are responsible for patching their guest OS and app. 
+Incorrect: 
+- AWS maintain the configuration of its infrastructure device and is responsible for configuring the guest OS, db and app.
+10. Use S3, what storage class for cost-optimal storage of data for random access pattern?
+Correct: S3 Intelligent-Tiering
+Key: Random, không quá nhiều, không quá ít, random => Tự động thích nghi
+Incorrect: S3 Standard - IA . chỉ dành cho truy cập ít. 
+11. What AWS service is encrypted by default?
+Correct: AWS CloudTrail Log, AWS S3 Glacier, AWS Storage Gateway. => CloudTrail Log nắm giữ Workflow hệ thống. 
+Incorrect: AWS Storage Gateway, Application Load Balancer, AWS CloudFront. Không phải cứ giao tiếp là mã hóa. 
+12. What represent correct scenario where Auto Scaling Group "predictive scaling" can be effectively used to maintain required number of AWS resource?
+Correct: To manage a workload that exhibits recurring load patterns that are specific to the day of week or time of day.
+Predictive Scaling: Phân tích lịch sử, dự đoán workload, scale trước khi traffic tăng
+Incorrect: To keep aggregate CPU utilization of your Auto Scaling Group at 40 percent. => Target tracking scaling: Tự điều chỉnh số instance đảm bảo ngưỡng mục tiêu
+13. Company want make desktop app available to employee from browser?
+Correct: Appstream
+Incorrect: Workspace => Provide OS, Windows, not app. 
+14. What service offer graphical UI to manage Snowball? 
+Correct: AWS Opshub
+Incorrect: AWS Transfer Family => Use for transfer file FTP.
