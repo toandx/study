@@ -62,6 +62,9 @@ MỤC LỤC
     - User Data: script chạy lúc khởi động.
     - Placement Group: Cluster (độ trễ mạng thấp), Spread (giảm rủi ro lỗi),
       Partition.
+    Data:
+    - User data: Cung cấp config / script khi launch EC2
+    - Meta data: Data về EC2 instance, Instance ID, AMI ID, IP, ...
 
 1.2 Elastic Load Balancing (ELB) - Phân phối tải
     - Application Load Balancer (ALB): tầng 7 (HTTP/HTTPS), định tuyến theo

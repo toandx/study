@@ -47,8 +47,8 @@ Incorrect: AWS Code Artifact => Thư viện dependencies
 17. What AWS service offer Lifecycle config?
 Correct: S3 (after 30 day don't access, move file to another storage class,...)
 18 (Ques 21). What can you use to run bootstrap script while launch EC2?
-Correct: EC2 instance user data
-Incorrect: EC2 instance meta data
+Correct: EC2 instance user data 
+Incorrect: EC2 instance meta data => Chỉ chứa instance ID, AMI ID, IP, ...
 19. AWS Trusted Advisor can provide alert on which of common misconfiguration?
 - When you don't turn on user activity logging (AWS CloudTrail)
 - When you allow public access to S3 bucket
