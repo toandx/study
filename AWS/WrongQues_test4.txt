@@ -1,0 +1,57 @@
+1. What AWS Entity enable you to privately connect VPC to SQS?
+Correct: VPC Interface Endpoint => Kết nối riêng tới all service
+Incorrect: VPC Gateway Endpoint => Chỉ kết nối tới S3, Dynamo DB
+2. What AWS Marketplace facilitates ?
+Correct: - AWS customer buy customized AMI
+- Sell Software as a service => Tự bán được
+Incorrect: Buy EC2 Reserved instanced. 
+3. What service to analyze to identity unattached or underutilized ECS volume?
+Correct: AWS Trusted Advisor. 
+4. What is true regarding AWS RDS?
+Correct: You can use both read replicas and multi-AZ deployment for disater recovery => Read replicas cũng dùng recovery. Khi instance lỗi, replicate được promote lên thành DB độc lập, cả đọc, ghi. 
+Incorrect: You can use read replicas for improved read performance only and multi-AZ deployment for disaster recovery only. 
+5. What AWS S3 storage class do not charge any data retrieval fee?
+Correct: S3 Standard + S3 Intelligent-Tiering => Giá cao, mua bia tặng lạc
+Incorrect: S3 Glacier Flexible Retrieval + S3 Standard-IA
+6. Company has separate VPC for each of its business unit on AWS. Company want to connect its on-premises data center with the diffrent VPC for better organization-wide collaboration. Use what AWS service?
+Correct: AWS Direct Connect + AWS Transit Gateway => Transit Gateway là trạm trung chuyển, chỉ cần VPC kết nối với Transit Gateway là kết nối tất cả VPC, local server khác trong mạng
+Incorrect: AWS Direct Connect + Internet Gateway => Internet Gateway chỉ kết nối VPC với Internet, ko kết nối local
+7. What is best practice for AWS root user?
+Correct: Setup an IAM user with administrator permission and do not use AWS account root user for administrator task. 
+=> administrator chỉ có nghĩa là các tác vụ quản trị, dù IAM User có được trao quyền admin vẫn bị giới hạn IAM Policy, còn root user luôn mạnh nhất, ko bị giới hạn bởi bất kỳ ai. 
+Incorrect: Share AWS account root user access key => Cấm động vào root user.
+8. What is best practice for application architecture on AWS cloud?
+Incorrect: Use synchronous communication between components => Tạo lỗi dây chuyền. 
+Correct: Build loosely coupled components. 
+9. What S3 transfer is free?
+- Network in to S3 and network out from S3 to EC2 same region
+10. What S3 type is no constraint min storage? S3 Standard
+11. What AWS service can be used to set up billing alarms to monitor estimated charges on your AWS account?
+Correct: AWS CloudWatch => CloudWatch không chỉ ghi log, còn quản lý metric, alarm
+Incorrect: AWS Cost Explorer => Estimated charge không phải dự đoán, là chi phí đã mất từ đầu tháng tới giờ. 
+12. Bob and Susan in one AWS Organization. Susan has 5 Reserved instance. Susan use 3 instance, Bob use 6 instance, what true?
+- AWS bill 5 instance as Reserved instance, remain 4 instance as regular instance
+- Bob receives cost benefit from Susan only if launch instance in same AZ Susan.
+13. What are benefit of AWS Web Application Firewall (WAF) ?
+- WAF can block all requests except the one you allow
+- WAF can check the presence of SQL code that likely to be malicious (SQL injection)
+14. AWS Shield Advanded provided expanded DDoS attack protection for web app run on which resource?
+Correct: EC2 + CloudFront => CloudFront cũng là CDN của Web App. 
+Incorrect: EC2  + Elastic BeanStalk => AWS Shield chỉ bảo vệ EC2, ko bảo vệ BeanStalk. Beanstalk là cái vỏ
+15. Company want to review the Payment Card Industry (PCI) report on AWS cloud? Use what AWS Resource
+Correct: AWS Artifact => Lưu các báo cáo tuân thủ, pháp luật
+Incorrect: AWS Code Artifact => Thư viện dependencies
+16. How is AWS different from traditional hosting system?
+- EC2 can scale 
+- With EC2, dev can launch, terminate the instance anytime they need => Launch: Cấp mới server. Terminate: Trả server, ngừng trả tiền, hết trách nhiệm. Ko phải bật, tắt máy. 
+17. What AWS service offer Lifecycle config?
+Correct: S3 (after 30 day don't access, move file to another storage class,...)
+18 (Ques 21). What can you use to run bootstrap script while launch EC2?
+Correct: EC2 instance user data
+Incorrect: EC2 instance meta data
+19. AWS Trusted Advisor can provide alert on which of common misconfiguration?
+- When you don't turn on user activity logging (AWS CloudTrail)
+- When you allow public access to S3 bucket
+20. What AWS Support plan provide programmatic access to AWS Support center?
+Correct: AWS Business Support, AWS Enterprise support
+All support plan: Basic < Developer < Business < Enterprise
