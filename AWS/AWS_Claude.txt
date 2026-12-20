@@ -327,6 +327,7 @@ MỤC LỤC
     - Origin Access Control (OAC): chỉ cho CloudFront đọc bucket S3.
 
 5.4 AWS Global Accelerator
+    - Khi user truy cập AWS Service Singapore, thay vì đi qua Internet, user -> VPN Hà Nội -> Đường truyền riêng, tách biệt khỏi Internet -> VPN Singapore. Thay vì dùng VPN, AWS dùng Edge Location. Giữa các Edge Location, Data Center, AWS luôn xây dựng đường truyền vật lý riêng, tách biệt khỏi Internet, tăng độ ổn định, tốc độ.
     - Cung cấp 2 IP anycast tĩnh, đưa traffic vào mạng backbone AWS gần nhất.
     - Khác CloudFront: KHÔNG cache, dùng cho TCP/UDP (game, VoIP, IoT),
       failover nhanh giữa các Region.
@@ -900,6 +901,7 @@ MỤC LỤC
     - AWS Abuse: báo cáo qua form AWS Abuse.
 
 18.4 AWS Cloud Adoption Framework (AWS CAF) - 6 góc nhìn:
+    AWS CAF là bộ khung kiến thức và tiêu chí giúp doanh nghiệp đánh giá việc chuyển đổi lên Cloud. Toàn là lý thuyết.
     - Business, People, Governance (nghiệp vụ)
     - Platform, Security, Operations (kỹ thuật)
 

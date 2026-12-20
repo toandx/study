@@ -55,3 +55,9 @@ Incorrect: EC2 instance meta data => Chỉ chứa instance ID, AMI ID, IP, ...
 20. What AWS Support plan provide programmatic access to AWS Support center?
 Correct: AWS Business Support, AWS Enterprise support
 All support plan: Basic < Developer < Business < Enterprise
+21. Which entity should be used for EC2 instance to access Dynamo DB table?
+Correct: IAM role => IAM role có thể gắn vào EC2 Instance profile, cấu hình để kết nối tới tất cả dịch vụ AWS
+Incorrect: AWS IAM user access key. => Access key thường được dùng để dev deploy server ở local. IAM role gắn vào EC2, chỉ cho phép EC2 kết nối, trên 1 EC2 chạy nhiều app, khó ngăn các app khác kết nối.
+22. What AWS storage service can  be directly used in on-premises system?
+Correct: AWS Elastic File System (EFS) => CÓ thể mount NFS trực tiếp qua Direct Connect. cd, ls , đọc ghi file như thư mục thông thường.
+Incorrect: AWS S3.
