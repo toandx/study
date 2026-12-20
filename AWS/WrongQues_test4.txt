@@ -9,7 +9,7 @@ Incorrect: Buy EC2 Reserved instanced.
 Correct: AWS Trusted Advisor. 
 4. What is true regarding AWS RDS?
 Correct: You can use both read replicas and multi-AZ deployment for disater recovery => Read replicas cũng dùng recovery. Khi instance lỗi, replicate được promote lên thành DB độc lập, cả đọc, ghi. 
-Incorrect: You can use read replicas for improved read performance only and multi-AZ deployment for disaster recovery only. 
+Incorrect: You can use both read replicas and multi-AZ deployment for improved read performance => Multi-AZ deployment cannot used for improve read performance. 
 5. What AWS S3 storage class do not charge any data retrieval fee?
 Correct: S3 Standard + S3 Intelligent-Tiering => Giá cao, mua bia tặng lạc
 Incorrect: S3 Glacier Flexible Retrieval + S3 Standard-IA
@@ -61,3 +61,10 @@ Incorrect: AWS IAM user access key. => Access key thường được dùng để
 22. What AWS storage service can  be directly used in on-premises system?
 Correct: AWS Elastic File System (EFS) => CÓ thể mount NFS trực tiếp qua Direct Connect. cd, ls , đọc ghi file như thư mục thông thường.
 Incorrect: AWS S3.
+23. Company want to receive alert when EC2 utilization drop below a certain threshold. Use what service?
+Correct: AWS Budget
+24. What is best suited for load balancing HTTP and HTTPS traffic? 
+Correct: Application Load Balancer => Tầng HTTP/HTTPS
+Incorrect: Network Load Balancer. => Tầng TCP/IP
+25. AWS EC2 spot instance are a best-fit for which scenarios?
+Correct: To run any containerized workload with ECS that can be interrupted,
