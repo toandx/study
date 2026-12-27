@@ -1,0 +1,18 @@
+1. Company deploy app on EC2 that require low latency access to app component in an on-premises data center. Which AWS service can company use to extend their existing VPC to the on-premises data-center?
+Correct: AWS Outposts -> Outpost đặt EC2 A, VPC Subnet tại local. Trên AWS Cloud đặt EC2 B -> EC2 A, B cùng thuộc 1 VPC, EC2 A trên Outpost vẫn có thể kết nối on-premises data-center bằng local-network ổn định.
+Incorrect: AWS Direct Connect -> Direct Connect tạo kết nối ổn định từ VPC tới on-premises data center, nhưng không mở rộng VPC
+2. What service can AWS customer use to launch a new Elastic Cluster?
+Correct: AWS Cloud Formation, AWS management console => Management Console là giao diện web trung tâm để tạo, truy cập, quản lý tất cả dịch vụ AWS.
+Incorrect: AWS Cloud Formation, AWS system manager. => System manager chỉ quản lý, vận hành hạ tầng EC2. Tự động chạy command trên nhiều EC2, patch OS, truy cập EC2 ko qua SSH.
+3. Company need deploy an SQL DB. IT Department will perform database administrator. What service should company use?
+Correct: EC2 => Deploy SQL DB in EC2 instance, we can choose suitable OS, instance type. SSH to config
+Incorrect: Redshift
+4. What design principle are enabled to improve the operation of workload?
+Incorrect: Minimize platform design, Loose coupling => Không cần minimize design. 
+Correct: Remove single point of failure, Loose copling => Cải thiện workload cần fault tolerance
+5. User plan to launch 3 EC2 instances behind single Elastic Load Balancer. The deployment should be high available. How should user achieve this?
+Incorrect: Launch the instances in multiple AWS regions, and use Elastic IP address => Để điều phối giữa các region, cần Route53, Global Accelerator.
+Correct: Launch the instances in multiple Availability Zone in single AWS region. => Elastic Load Balancer có phạm vi hoạt động trong 1 region, không thể phân phối traffic tới các instance ở nhiều region khác nhau. 
+6. A financial service want to build a real time analytics platform where data can be streamd and analyzed on the fly. They are looking to use Kafka but want to avoid the overhead of managing Kafka infrastructure. What AWS service best fit?
+Incorrect: Amazon Kinesis
+Correct: Amazon MSK
