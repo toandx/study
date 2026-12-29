@@ -16,3 +16,37 @@ Correct: Launch the instances in multiple Availability Zone in single AWS region
 6. A financial service want to build a real time analytics platform where data can be streamd and analyzed on the fly. They are looking to use Kafka but want to avoid the overhead of managing Kafka infrastructure. What AWS service best fit?
 Incorrect: Amazon Kinesis
 Correct: Amazon MSK
+7. What task require AWS root user?
+Correct: Change AWS Support Plan + Change account name.
+8. User want grant access to S3 bucket using bucket policy. What element of bucket policy should be update to define which user account will be granted?
+Incorrect: Condition => Điều kiện bổ sung
+Correct: Principal => Định nghĩa user áp dụng policy.
+9. Bucket policy trong S3 gồm những thành phần nào?
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowJohnReadS3", => Statement ID, unique ID phân biệt
+      "Effect": "Allow", => Quyết định Allow hay Deny
+      "Principal": {
+        "AWS": "arn:aws:iam::123456789012:user/John" => Xác định AWS Account, IAM User, IAM role nào áp dụng quyền
+      },
+      "Action": "s3:GetObject", => Các thao tác S3 như GetObject, PutObject
+      "Resource": "arn:aws:s3:::my-bucket/*" => Bucket nào được áp dụng quyền,
+      "Condition": { => Điều kiện bổ sung. User phải truy cập từ IP này ...
+        "IpAddress": {
+          "aws:SourceIp": "203.0.113.10/32"
+        }
+      }
+    }
+  ]
+}
+10. What common task can AWS manage behalf of (thay mặt cho) customer ?
+Correct: Taking backup of DB + Patch DB software
+Incorrect: Source code auditing + Security test => Cần trả tiền cho CodeGuru, Inspector, các kỹ thuật sâu như PenTest, CodeReview ko thay thế được.
+11. What method to protect against DDos?
+Incorrect: Monitor AWS Health dashboard => Only show result, not protect
+Correct: Config firewall in front of resource
+12. Company want to find, subcribe 3rd party data. Use what service?
+Incorrect: Data Pipeline => Move data between local to AWS storage
+Correct: Data Exchange => Subcribe 3rd party data.
